@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nandakumar Alagu — Open Source Projects & Support</title>
+  <meta name="description" content="Explore open-source Android, TV, wearable, 3D, and automation projects by Nandakumar Alagu. Support via Buy Me a Coffee (UPI) or send a quick message." />
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-card: rgba(15, 23, 42, 0.72);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #14b8a6;
+      --accent-2: #06b6d4;
+      --coffee: #ffdd00;
+      --coffee-dark: #0f172a;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 420px at 15% -5%, rgba(20, 184, 166, 0.22), transparent 60%),
+        radial-gradient(700px 380px at 85% 0%, rgba(6, 182, 212, 0.18), transparent 60%),
+        var(--bg);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container {
+      width: min(1080px, 92%);
+      margin: 0 auto;
+      padding: 28px 0 96px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 0 36px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 18px rgba(20, 184, 166, 0.8);
+    }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; }
+    .nav-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.6);
+      font-size: 0.9rem;
+      color: var(--muted);
+      transition: 0.18s ease;
+    }
+    .nav-btn:hover { color: var(--text); border-color: rgba(20, 184, 166, 0.5); }
+
+    .hero {
+      padding: 36px 0 42px;
+      max-width: 780px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #5eead4;
+      background: rgba(20, 184, 166, 0.12);
+      border: 1px solid rgba(20, 184, 166, 0.3);
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 0 0 16px;
+    }
+    .grad {
+      background: linear-gradient(120deg, #5eead4, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin: 0 0 26px;
+      max-width: 640px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-coffee {
+      background: var(--coffee);
+      color: var(--coffee-dark);
+      box-shadow: 0 8px 28px rgba(255, 221, 0, 0.22);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06121b;
+    }
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.72);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    section { margin-top: 52px; }
+    .section-title {
+      font-size: 1.45rem;
+      margin: 0 0 6px;
+      letter-spacing: -0.02em;
+    }
+    .section-sub { color: var(--muted); margin: 0 0 22px; font-size: 0.96rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.2s ease, transform 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    a.card:hover {
+      border-color: rgba(20, 184, 166, 0.55);
+      transform: translateY(-2px);
+    }
+    .card h3 { margin: 0; font-size: 1.08rem; display: flex; justify-content: space-between; gap: 10px; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.93rem; flex: 1; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.12);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    /* Support / Buy Me a Coffee Card */
+    .support-box {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(17, 36, 48, 0.86));
+      border: 1px solid rgba(255, 221, 0, 0.28);
+      border-radius: 22px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (max-width: 760px) {
+      .support-box { grid-template-columns: 1fr; }
+    }
+    .amount-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .amt-btn {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: 0.16s ease;
+    }
+    .amt-btn.active, .amt-btn:hover {
+      background: var(--coffee);
+      color: var(--coffee-dark);
+      border-color: var(--coffee);
+    }
+    .input-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    input, textarea {
+      background: rgba(7, 11, 20, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      padding: 10px 12px;
+      font: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); }
+    .upi-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: rgba(7, 11, 20, 0.8);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+    .copy-mini {
+      background: rgba(20, 184, 166, 0.18);
+      color: #5eead4;
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-family: inherit;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .qr-panel {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      max-width: 260px;
+      margin: 0 auto;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    .qr-panel img {
+      width: 200px;
+      height: 200px;
+      display: block;
+      margin: 0 auto 10px;
+      border-radius: 8px;
+    }
+    .qr-caption {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #334155;
+    }
+    .qr-amount {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 2px;
+    }
+
+    /* Floating Chat Bubble & Widget */
+    .chat-fab {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06121b;
+      font-weight: 700;
+      font-size: 0.94rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 14px 36px rgba(20, 184, 166, 0.35);
+      z-index: 50;
+      transition: transform 0.16s ease;
+    }
+    .chat-fab:hover { transform: translateY(-2px); }
+
+    .chat-widget {
+      position: fixed;
+      right: 22px;
+      bottom: 82px;
+      width: min(350px, calc(100vw - 32px));
+      background: #0f172a;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+      z-index: 60;
+    }
+    .chat-widget.open { display: flex; }
+    .chat-head {
+      background: linear-gradient(135deg, #00696b, #0891b2);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+    }
+    .chat-head strong { font-size: 0.98rem; display: block; }
+    .chat-head span { font-size: 0.78rem; opacity: 0.9; }
+    .chat-close {
+      background: rgba(255,255,255,0.18);
+      border: none;
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .chat-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .chat-bubble {
+      background: rgba(20, 184, 166, 0.14);
+      border: 1px solid rgba(20, 184, 166, 0.28);
+      color: #ccfbf1;
+      padding: 9px 12px;
+      border-radius: 12px 12px 12px 4px;
+      font-size: 0.86rem;
+    }
+    .chat-body input, .chat-body textarea { width: 100%; }
+    .chat-body textarea { min-height: 82px; resize: vertical; }
+    .chat-status { font-size: 0.8rem; color: #5eead4; min-height: 16px; }
+    footer {
+      margin-top: 64px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.86rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand"><span class="dot"></span> Nandakumar Alagu</div>
+      <nav>
+        <a class="nav-btn" href="#projects">Projects</a>
+        <a class="nav-btn" href="#support">Buy Me a Coffee</a>
+        <a class="nav-btn" href="https://github.com/nandakumarjobs9090-png" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <div class="pill">Open Source • No Ads • Privacy-First</div>
+      <h1>Building <span class="grad">calm, smart tools</span> for Android, TV &amp; everyday life.</h1>
+      <p>From Android TV players and wearable companions to offline finance tools and zero-cost automation — explore my work, buy me a coffee via UPI, or drop me a quick message right to my email.</p>
+      <div class="cta-row">
+        <a class="btn btn-coffee" href="#support">☕ Buy Me a Coffee</a>
+        <button class="btn btn-primary" type="button" onclick="openChat()">💬 Chat / Email Me</button>
+        <a class="btn btn-ghost" href="https://github.com/nandakumarjobs9090-png?tab=repositories" target="_blank" rel="noopener">View All Repos →</a>
+      </div>
+    </div>
+
+    <section id="projects">
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-sub">A curated look at my most active public builds on GitHub.</p>
+      <div class="grid">
+        <a class="card" href="https://github.com/nandakumarjobs9090-png/Alagu_TV" target="_blank" rel="noopener">
+          <h3><span>📺 Alagu TV</span><span>⭐ 4</span></h3>
+          <p>Calm, family-friendly M3U IPTV player for Android &amp; Android TV with profiles, gesture controls, custom playlists &amp; in-app updates.</p>
+          <div class="tags"><span class="tag">Kotlin</span><span class="tag">Android TV</span><span class="tag">Media3</span></div>
+        </a>
+        <a class="card" href="https://github.com/nandakumarjobs9090-png/Cathode" target="_blank" rel="noopener">
+          <h3><span>🎛️ Cathode 2.0</span><span></span></h3>
+          <p>Clean, no-root control for Google TV, Android TV &amp; Fire TV — debloat, remote, cast, sideload, file transfer &amp; launcher swap over Wi-Fi.</p>
+          <div class="tags"><span class="tag">Kotlin</span><span class="tag">ADB</span><span class="tag">Jetpack Compose</span></div>
+        </a>
+        <a class="card" href="https://github.com/nandakumarjobs9090-png/D_Wear" target="_blank" rel="noopener">
+          <h3><span>⌚ D_Wear</span><span></span></h3>
+          <p>Open-source Android companion for DIZO Watch R Talk Go — health sync, watch face studio &amp; live map nav on a watch with no GPS.</p>
+          <div class="tags"><span class="tag">Kotlin</span><span class="tag">BLE</span><span class="tag">100% Local</span></div>
+        </a>
+        <a class="card" href="https://github.com/nandakumarjobs9090-png/talktofit-3d-exercises" target="_blank" rel="noopener">
+          <h3><span>🏋️ TalkToFit 3D</span><span></span></h3>
+          <p>680 exercises in 3D on male and female bodies, with interactive players for web, iPhone and Android.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">3D</span><span class="tag">Cross-Platform</span></div>
+        </a>
+        <a class="card" href="https://github.com/nandakumarjobs9090-png/Expense-tracker" target="_blank" rel="noopener">
+          <h3><span>💰 IN N OUT</span><span></span></h3>
+          <p>Private, offline-first Android expense tracker with receipt scanning, budgets, recurring payments, insights &amp; PDF reports.</p>
+          <div class="tags"><span class="tag">Kotlin</span><span class="tag">Offline-First</span><span class="tag">Finance</span></div>
+        </a>
+        <a class="card" href="https://github.com/nandakumarjobs9090-png/Job_Spy" target="_blank" rel="noopener">
+          <h3><span>🤖 Job_Spy</span><span></span></h3>
+          <p>$0/mo Telegram + GitHub Actions job discovery and truth-preserving CV tailoring bot.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">GitHub Actions</span><span class="tag">Telegram</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section id="support">
+      <h2 class="section-title">☕ Buy Me a Coffee</h2>
+      <p class="section-sub">If my projects helped you, you can send a tip directly via UPI (GPay, PhonePe, Paytm, BHIM) — 100% goes to keeping these tools free and ad-free.</p>
+      <div class="support-box">
+        <div>
+          <div class="upi-chip">
+            <span id="upi-id">a.9774-1@wahdfcbank</span>
+            <button class="copy-mini" type="button" onclick="copyUpi()">Copy</button>
+          </div>
+          <div style="font-size:0.88rem;color:var(--muted);font-weight:600;">Choose an amount (INR)</div>
+          <div class="amount-row">
+            <button class="amt-btn active" type="button" data-amt="50">☕ ₹50</button>
+            <button class="amt-btn" type="button" data-amt="100">☕☕ ₹100</button>
+            <button class="amt-btn" type="button" data-amt="250">🚀 ₹250</button>
+            <button class="amt-btn" type="button" data-amt="500">💎 ₹500</button>
+          </div>
+          <div class="input-row">
+            <input id="custom-amt" type="number" min="1" placeholder="Custom ₹" style="width:130px;" />
+            <input id="supporter-note" type="text" placeholder="Optional note (e.g. Thanks for Alagu TV!)" style="flex:1;min-width:190px;" />
+          </div>
+          <div class="cta-row">
+            <a id="upi-pay-link" class="btn btn-coffee" href="upi://pay?pa=a.9774-1@wahdfcbank&pn=Nandakumar%20Alagu&am=50&cu=INR&tn=Buy%20me%20a%20coffee">💸 Send ₹50 via UPI App</a>
+            <button class="btn btn-ghost" type="button" onclick="copyUpi()">📋 Copy UPI ID</button>
+          </div>
+          <div id="copy-status" style="margin-top:10px;font-size:0.84rem;color:#5eead4;min-height:18px;"></div>
+        </div>
+        <div class="qr-panel">
+          <img id="upi-qr" alt="UPI QR code for a.9774-1@wahdfcbank" src="" />
+          <div class="qr-caption">Scan with any UPI app</div>
+          <div class="qr-amount" id="qr-amount-label">₹50 • a.9774-1@wahdfcbank</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© Nandakumar Alagu — Built with care, zero ads.</span>
+      <span>Email: <a href="mailto:nandakumarjobs9090@gmail.com" style="color:#5eead4;">nandakumarjobs9090@gmail.com</a></span>
+    </footer>
+  </div>
+
+  <!-- Floating Chat Button -->
+  <button class="chat-fab" type="button" onclick="toggleChat()" aria-label="Open quick chat">
+    <span>💬</span> <span>Chat with me</span>
+  </button>
+
+  <!-- Small Chat Leading to Email -->
+  <div class="chat-widget" id="chat-widget" role="dialog" aria-label="Send a message to Nandakumar">
+    <div class="chat-head">
+      <div>
+        <strong>Nandakumar Alagu</strong>
+        <span>Replies directly via email</span>
+      </div>
+      <button class="chat-close" type="button" onclick="toggleChat()" aria-label="Close chat">×</button>
+    </div>
+    <div class="chat-body">
+      <div class="chat-bubble">Hey! 👋 Have a question about a repo, feature idea, or collaboration? Drop a quick note and it'll go straight to my email.</div>
+      <input id="chat-name" type="text" placeholder="Your name" />
+      <input id="chat-email" type="email" placeholder="Your email (optional)" />
+      <textarea id="chat-msg" placeholder="Write your message..."></textarea>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-primary" type="button" style="flex:1;padding:10px 14px;" onclick="sendChatEmail()">Send to Email ↗</button>
+        <button class="btn btn-ghost" type="button" style="padding:10px 12px;" onclick="copyChatMsg()" title="Copy message">Copy</button>
+      </div>
+      <div class="chat-status" id="chat-status"></div>
+    </div>
+  </div>
+
+  <script>
+    const UPI_ID = "a.9774-1@wahdfcbank";
+    const UPI_NAME = "Nandakumar Alagu";
+    const TARGET_EMAIL = "nandakumarjobs9090@gmail.com";
+    let selectedAmount = 50;
+
+    function buildUpiUri(amount, note) {
+      const cleanNote = (note || "Buy me a coffee").trim();
+      const params = new URLSearchParams({
+        pa: UPI_ID,
+        pn: UPI_NAME,
+        cu: "INR",
+        tn: cleanNote
+      });
+      if (amount && Number(amount) > 0) params.set("am", String(amount));
+      return "upi://pay?" + params.toString();
+    }
+
+    function updatePaymentUI() {
+      const customVal = document.getElementById("custom-amt").value.trim();
+      const amount = customVal && Number(customVal) > 0 ? Number(customVal) : selectedAmount;
+      const note = document.getElementById("supporter-note").value;
+      const uri = buildUpiUri(amount, note);
+
+      document.getElementById("upi-pay-link").href = uri;
+      document.getElementById("upi-pay-link").textContent = "💸 Send ₹" + amount + " via UPI App";
+      document.getElementById("qr-amount-label").textContent = "₹" + amount + " • " + UPI_ID;
+      document.getElementById("upi-qr").src =
+        "https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=" + encodeURIComponent(uri);
+    }
+
+    document.querySelectorAll(".amt-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".amt-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedAmount = Number(btn.dataset.amt);
+        document.getElementById("custom-amt").value = "";
+        updatePaymentUI();
+      });
+    });
+
+    document.getElementById("custom-amt").addEventListener("input", () => {
+      document.querySelectorAll(".amt-btn").forEach((b) => b.classList.remove("active"));
+      updatePaymentUI();
+    });
+    document.getElementById("supporter-note").addEventListener("input", updatePaymentUI);
+
+    function copyUpi() {
+      navigator.clipboard.writeText(UPI_ID).then(() => {
+        document.getElementById("copy-status").textContent = "✓ Copied " + UPI_ID + " to clipboard!";
+        setTimeout(() => { document.getElementById("copy-status").textContent = ""; }, 2600);
+      });
+    }
+
+    function openChat() {
+      document.getElementById("chat-widget").classList.add("open");
+      document.getElementById("chat-msg").focus();
+    }
+    function toggleChat() {
+      document.getElementById("chat-widget").classList.toggle("open");
+    }
+
+    function formatMessage() {
+      const name = document.getElementById("chat-name").value.trim() || "Visitor";
+      const email = document.getElementById("chat-email").value.trim();
+      const msg = document.getElementById("chat-msg").value.trim();
+      const subject = "Message from " + name + " (via GitHub Portfolio)";
+      const body = msg + "\n\n---\nFrom: " + name + (email ? " (" + email + ")" : "");
+      return { subject, body, msg };
+    }
+
+    function sendChatEmail() {
+      const { subject, body, msg } = formatMessage();
+      if (!msg) {
+        document.getElementById("chat-status").textContent = "Please write a short message first.";
+        return;
+      }
+      const mailto = "mailto:" + TARGET_EMAIL +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+      document.getElementById("chat-status").textContent = "Opening your email app...";
+      window.location.href = mailto;
+    }
+
+    function copyChatMsg() {
+      const { subject, body, msg } = formatMessage();
+      if (!msg) {
+        document.getElementById("chat-status").textContent = "Write a message to copy.";
+        return;
+      }
+      navigator.clipboard.writeText("To: " + TARGET_EMAIL + "\nSubject: " + subject + "\n\n" + body).then(() => {
+        document.getElementById("chat-status").textContent = "✓ Message & email copied!";
+      });
+    }
+
+    updatePaymentUI();
+    if (window.location.hash === "#chat") openChat();
+  </script>
+</body>
+</html>
