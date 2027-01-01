@@ -1,26 +1,61 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Nandakumar Alagu — Independent Software</title>
   <meta name="description" content="Calm, privacy-first open-source software for Android TV, wearables, personal finance, and automation by Nandakumar Alagu." />
+  <meta name="theme-color" content="#f6f4ef" id="theme-color-meta" />
+  <meta property="og:title" content="Nandakumar Alagu — Independent Software" />
+  <meta property="og:description" content="Calm, open-source tools for Android TV, wearables, 3D fitness, personal finance, and automation. No ads, no tracking, no accounts." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nandakumarjobs9090-png.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' fill='%23d9480f'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f6f4ef;
+      --bg-translucent: rgba(246, 244, 239, 0.86);
       --surface: #ffffff;
+      --surface-soft: #efeae0;
       --border: #dedad0;
+      --border-strong: #c8c3b6;
       --ink: #141413;
-      --muted: #5a5750;
-      --subtle: #8a867c;
+      --ink-inv: #f6f4ef;
+      --muted: #55524b;
+      --subtle: #78746b;
       --accent: #d9480f;
-      --online: #1f8a5c;
-      --serif: "Instrument Serif", Georgia, serif;
+      --accent-soft: rgba(217, 72, 15, 0.09);
+      --online: #1a7f56;
+      --danger: #b42318;
+      --shadow-sm: 0 2px 10px rgba(20, 20, 19, 0.04);
+      --shadow-lg: 0 24px 56px rgba(20, 20, 19, 0.14);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
       --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius: 10px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0f0f0e;
+      --bg-translucent: rgba(15, 15, 14, 0.86);
+      --surface: #171715;
+      --surface-soft: #21201d;
+      --border: #2c2b27;
+      --border-strong: #403e38;
+      --ink: #f1eee8;
+      --ink-inv: #111110;
+      --muted: #b0aca2;
+      --subtle: #8b877d;
+      --accent: #f0642d;
+      --accent-soft: rgba(240, 100, 45, 0.14);
+      --online: #34c38f;
+      --danger: #f97066;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -31,633 +66,970 @@
       color: var(--ink);
       font-family: var(--sans);
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
       line-height: 1.5;
+      transition: background 0.25s var(--ease), color 0.25s var(--ease);
     }
     a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; }
+    button { font-family: inherit; color: inherit; }
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute; left: -9999px; top: 12px;
+      background: var(--ink); color: var(--ink-inv);
+      padding: 10px 16px; border-radius: 8px; z-index: 200;
+      font-size: 13px; font-weight: 500;
+    }
+    .skip-link:focus { left: 16px; }
+
+    /* Scroll progress hairline */
+    .scroll-bar {
+      position: fixed; top: 0; left: 0; height: 2px; width: 0%;
+      background: var(--accent); z-index: 120; pointer-events: none;
+    }
 
     .wrap {
-      width: min(1248px, calc(100% - 48px));
+      width: min(1180px, calc(100% - 48px));
       margin: 0 auto;
     }
 
-    /* Header */
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 28px 0;
+    /* Sticky Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 60;
+      background: var(--bg-translucent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
+      transition: background 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; height: 68px;
     }
     .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: -0.015em;
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 14.5px; font-weight: 600; letter-spacing: -0.015em;
+      white-space: nowrap;
     }
     .brand-mark {
-      width: 9px;
-      height: 9px;
-      border-radius: 2px;
-      background: var(--accent);
-      display: inline-block;
+      width: 9px; height: 9px; border-radius: 2px;
+      background: var(--accent); display: inline-block;
+      transition: transform 0.25s var(--ease);
     }
+    .brand:hover .brand-mark { transform: rotate(45deg); }
+
     nav {
-      display: flex;
-      align-items: center;
-      gap: 28px;
+      display: flex; align-items: center; gap: 22px;
     }
-    nav a, nav button {
-      background: none;
-      border: none;
-      padding: 0;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--muted);
-      cursor: pointer;
-      transition: color 0.15s ease;
+    nav a, .nav-action {
+      position: relative;
+      background: none; border: none; padding: 8px 2px;
+      font-size: 13.5px; font-weight: 500; color: var(--muted);
+      cursor: pointer; transition: color 0.16s ease;
+      min-height: 40px; display: inline-flex; align-items: center;
     }
-    nav a:hover, nav button:hover { color: var(--ink); }
-    .nav-mono {
-      font-family: var(--mono);
-      font-size: 12px;
+    nav a:hover, .nav-action:hover, nav a[aria-current="true"] {
       color: var(--ink);
+    }
+    nav a[aria-current="true"]::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 4px;
+      height: 1.5px; background: var(--accent);
+    }
+    .nav-mono {
+      font-family: var(--mono); font-size: 12px; color: var(--ink);
+    }
+    .theme-btn {
+      width: 36px; height: 36px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: border-color 0.16s ease, transform 0.16s var(--ease);
+    }
+    .theme-btn:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .theme-btn svg { width: 15px; height: 15px; }
+
+    /* Subtle entrance */
+    .reveal {
+      opacity: 0; transform: translateY(14px);
+      animation: rise 0.65s var(--ease) forwards;
+    }
+    .reveal-d1 { animation-delay: 0.06s; }
+    .reveal-d2 { animation-delay: 0.12s; }
+    .reveal-d3 { animation-delay: 0.18s; }
+    @keyframes rise {
+      to { opacity: 1; transform: translateY(0); }
     }
 
     /* Hero */
     .hero {
-      padding: 96px 0 88px;
-      max-width: 980px;
+      padding: 88px 0 76px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 48px;
+      align-items: end;
     }
     .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.15em;
-      color: var(--subtle);
-      text-transform: uppercase;
-      margin-bottom: 24px;
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--mono); font-size: 11px; font-weight: 500;
+      letter-spacing: 0.15em; color: var(--subtle);
+      text-transform: uppercase; margin-bottom: 22px;
     }
     .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: var(--accent);
-      flex-shrink: 0;
+      width: 7px; height: 7px; border-radius: 999px;
+      background: var(--accent); flex-shrink: 0;
     }
     h1 {
-      margin: 0 0 24px;
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: clamp(50px, 7.5vw, 88px);
-      line-height: 1.02;
-      letter-spacing: -0.025em;
+      margin: 0 0 22px;
+      font-family: var(--serif); font-weight: 400;
+      font-size: clamp(50px, 7.2vw, 86px);
+      line-height: 1.01; letter-spacing: -0.025em;
     }
     h1 em { font-style: italic; }
     .hero-sub {
       margin: 0 0 32px;
-      font-size: 18px;
-      line-height: 1.56;
-      color: var(--muted);
-      max-width: 720px;
+      font-size: 17.5px; line-height: 1.58;
+      color: var(--muted); max-width: 620px;
     }
     .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
     }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 13px 22px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease;
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 9px; padding: 12px 20px; min-height: 44px;
+      border-radius: 8px; font-size: 14px; font-weight: 500;
+      cursor: pointer; border: 1px solid transparent;
+      transition: transform 0.14s var(--ease), background 0.16s ease, border-color 0.16s ease;
+      white-space: nowrap;
     }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-primary {
-      background: var(--ink);
-      color: #fff;
+    .btn:active { transform: scale(0.985); }
+    .btn-primary { background: var(--ink); color: var(--ink-inv); }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-outline { background: var(--surface); color: var(--ink); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .kbd-hint {
+      font-family: var(--mono); font-size: 11px; color: var(--subtle);
+      display: inline-flex; align-items: center; gap: 6px; margin-left: 4px;
     }
-    .btn-primary:hover { background: #262522; }
-    .btn-outline {
-      background: var(--surface);
+    kbd {
+      font-family: var(--mono); font-size: 10.5px;
+      padding: 2px 6px; border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface); color: var(--ink);
+    }
+
+    /* Compact Hero Ledger Meta (Right Column) */
+    .hero-meta {
+      border-left: 1px solid var(--border);
+      padding-left: 28px;
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .stat-line {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding-bottom: 12px; border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+    .stat-line:last-child { border-bottom: none; padding-bottom: 0; }
+    .stat-k {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em;
+      color: var(--subtle); text-transform: uppercase;
+    }
+    .stat-v {
+      font-family: var(--serif); font-size: 26px; line-height: 1;
       color: var(--ink);
-      border-color: var(--border);
     }
-    .btn-outline:hover { border-color: var(--ink); }
 
-    /* Selected Work Ledger */
-    .index-sec { padding-bottom: 88px; }
-    .index-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--ink);
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.14em;
+    /* Work Index Section */
+    .index-sec { padding: 12px 0 88px; scroll-margin-top: 84px; }
+    .index-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+      padding-bottom: 16px; border-bottom: 1px solid var(--ink);
     }
-    .index-head strong { font-weight: 500; color: var(--ink); }
-    .index-head span { color: var(--subtle); }
+    .section-kicker {
+      font-family: var(--mono); font-size: 11px; font-weight: 500;
+      letter-spacing: 0.15em; color: var(--ink);
+    }
+    .filter-group {
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .filter-btn {
+      background: transparent; border: 1px solid transparent;
+      padding: 6px 12px; border-radius: 999px; min-height: 34px;
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em;
+      color: var(--subtle); cursor: pointer;
+      transition: all 0.16s var(--ease);
+    }
+    .filter-btn:hover { color: var(--ink); background: var(--surface-soft); }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--ink); color: var(--ink-inv);
+    }
 
-    .row {
-      display: grid;
-      grid-template-columns: 52px minmax(180px, 230px) 1fr auto;
-      align-items: center;
-      gap: 24px;
-      padding: 26px 0;
+    /* Accordion Project Row */
+    .proj {
       border-bottom: 1px solid var(--border);
-      transition: padding-left 0.18s ease, background 0.18s ease;
+      transition: background 0.16s ease;
     }
-    .row:hover { padding-left: 8px; }
+    .proj.hidden { display: none; }
+    .proj-trigger {
+      width: 100%; background: none; border: none; text-align: left;
+      padding: 24px 0; cursor: pointer;
+      display: grid;
+      grid-template-columns: 46px minmax(175px, 220px) 1fr auto;
+      align-items: center; gap: 22px;
+      transition: padding-left 0.18s var(--ease);
+    }
+    .proj-trigger:hover { padding-left: 8px; }
     .row-num {
-      font-family: var(--mono);
-      font-size: 13px;
-      font-weight: 500;
+      font-family: var(--mono); font-size: 12.5px; font-weight: 500;
       color: var(--accent);
     }
     .row-title {
-      font-family: var(--serif);
-      font-size: 32px;
-      line-height: 1.08;
+      font-family: var(--serif); font-size: 31px; line-height: 1.06;
       letter-spacing: -0.015em;
     }
     .row-desc {
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.48;
-      max-width: 560px;
+      color: var(--muted); font-size: 14.5px; line-height: 1.48;
+      max-width: 540px;
     }
     .row-right {
-      display: inline-flex;
-      align-items: center;
-      gap: 22px;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 18px; white-space: nowrap;
     }
     .row-meta {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.07em;
       color: var(--subtle);
     }
-    .row-arrow {
-      font-size: 17px;
-      transition: transform 0.16s ease, color 0.16s ease;
+    .row-chev {
+      width: 24px; height: 24px; border-radius: 999px;
+      border: 1px solid var(--border); display: inline-flex;
+      align-items: center; justify-content: center;
+      font-size: 13px; color: var(--muted);
+      transition: transform 0.22s var(--ease), border-color 0.16s ease, color 0.16s ease;
     }
-    .row:hover .row-arrow {
-      color: var(--accent);
-      transform: translate(2px, -2px);
+    .proj[data-open="true"] .row-chev {
+      transform: rotate(45deg);
+      border-color: var(--accent); color: var(--accent);
     }
 
-    /* Support / Buy Me a Coffee Split Sheet */
+    /* Smooth accordion body */
+    .proj-panel {
+      display: grid; grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s var(--ease);
+    }
+    .proj[data-open="true"] .proj-panel { grid-template-rows: 1fr; }
+    .proj-panel-inner { overflow: hidden; }
+    .proj-details {
+      padding: 0 0 26px 68px;
+      display: grid; grid-template-columns: 1.3fr 0.7fr;
+      gap: 28px; align-items: start;
+    }
+    .detail-text {
+      margin: 0 0 14px; font-size: 14px; line-height: 1.62; color: var(--muted);
+    }
+    .detail-tags {
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .tag {
+      font-family: var(--mono); font-size: 11px;
+      padding: 4px 9px; border-radius: 5px;
+      background: var(--surface-soft); color: var(--ink);
+    }
+    .detail-actions {
+      display: flex; flex-direction: column; gap: 8px; align-items: flex-end;
+    }
+    .detail-actions .btn {
+      padding: 9px 15px; min-height: 38px; font-size: 13px;
+    }
+    .more-link-row {
+      padding-top: 22px; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 12px;
+      font-size: 13.5px; color: var(--muted);
+    }
+    .text-link {
+      color: var(--ink); font-weight: 500;
+      border-bottom: 1px solid var(--border-strong); padding-bottom: 2px;
+      transition: border-color 0.16s ease, color 0.16s ease;
+    }
+    .text-link:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* Support / Buy Me a Coffee Split Card */
+    .support-sec { scroll-margin-top: 84px; }
     .support-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 52px 56px;
+      padding: 50px 54px;
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
-      gap: 56px;
-      align-items: center;
+      gap: 52px; align-items: center;
+      box-shadow: var(--shadow-sm);
     }
     .support-label {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.16em;
-      color: var(--accent);
-      margin-bottom: 14px;
+      font-family: var(--mono); font-size: 11px; font-weight: 500;
+      letter-spacing: 0.16em; color: var(--accent); margin-bottom: 12px;
     }
     .support-card h2 {
-      margin: 0 0 14px;
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: clamp(36px, 4vw, 48px);
-      line-height: 1.04;
-      letter-spacing: -0.02em;
+      margin: 0 0 12px; font-family: var(--serif); font-weight: 400;
+      font-size: clamp(36px, 4vw, 48px); line-height: 1.04; letter-spacing: -0.02em;
     }
     .support-copy {
-      margin: 0 0 24px;
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.6;
-      max-width: 500px;
+      margin: 0 0 24px; color: var(--muted); font-size: 15px;
+      line-height: 1.6; max-width: 490px;
     }
     .amt-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
     }
     .amt-btn {
-      padding: 10px 18px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--mono);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      padding: 10px 17px; min-height: 42px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--ink);
+      font-family: var(--mono); font-size: 13px; font-weight: 500;
+      cursor: pointer; transition: all 0.15s var(--ease);
     }
     .amt-btn:hover { border-color: var(--ink); }
-    .amt-btn.active {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
+    .amt-btn[aria-pressed="true"] {
+      background: var(--ink); color: var(--ink-inv); border-color: var(--ink);
     }
     .extra-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
     }
     .field {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-family: var(--sans);
-      font-size: 13px;
-      color: var(--ink);
-      outline: none;
-      transition: border-color 0.15s ease;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px; min-height: 42px;
+      font-family: var(--sans); font-size: 13.5px; color: var(--ink);
+      outline: none; transition: border-color 0.15s ease;
     }
     .field:focus { border-color: var(--ink); }
     .field::placeholder { color: var(--subtle); }
+    .field-error {
+      font-family: var(--mono); font-size: 11px; color: var(--danger);
+      margin: -6px 0 12px; min-height: 15px;
+    }
     .upi-bar {
-      display: inline-flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      width: min(100%, 390px);
-      padding: 10px 12px 10px 16px;
-      border-radius: 8px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; width: min(100%, 396px);
+      padding: 8px 10px 8px 16px; min-height: 46px;
+      border-radius: 8px; background: var(--bg);
+      border: 1px solid var(--border); margin-bottom: 18px;
     }
     .upi-id {
-      font-family: var(--mono);
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink);
+      font-family: var(--mono); font-size: 13px; font-weight: 500;
+      user-select: all;
     }
-    .copy-btn {
-      background: none;
-      border: none;
-      padding: 4px 6px;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      color: var(--accent);
-      cursor: pointer;
+    .copy-chip {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 6px; padding: 6px 10px;
+      font-family: var(--mono); font-size: 10.5px; font-weight: 500;
+      letter-spacing: 0.08em; color: var(--accent); cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .copy-btn:hover { text-decoration: underline; }
-    .support-status {
-      margin-top: 10px;
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--online);
-      min-height: 18px;
+    .copy-chip:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .copy-chip.done { color: var(--online); border-color: var(--online); }
+
+    .pay-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .pay-note {
+      margin-top: 12px; font-size: 12px; color: var(--subtle);
     }
 
     .qr-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 28px 24px 22px;
-      text-align: center;
-      max-width: 280px;
-      margin: 0 auto;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 26px 24px 20px;
+      text-align: center; max-width: 284px; margin: 0 auto;
     }
     .qr-frame {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      display: inline-block;
-      margin-bottom: 14px;
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 8px; padding: 12px; display: inline-block;
+      margin-bottom: 14px; cursor: zoom-in;
+      transition: transform 0.18s var(--ease);
     }
-    .qr-frame img {
-      display: block;
-      width: 196px;
-      height: 196px;
-    }
+    .qr-frame:hover { transform: scale(1.02); }
+    .qr-frame img { display: block; width: 196px; height: 196px; }
     .qr-amount {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.11em;
-      color: var(--ink);
-      margin-bottom: 4px;
+      font-family: var(--mono); font-size: 11px; font-weight: 500;
+      letter-spacing: 0.11em; color: var(--ink); margin-bottom: 4px;
     }
-    .qr-apps {
-      font-size: 12px;
-      color: var(--subtle);
+    .qr-apps { font-size: 12px; color: var(--subtle); margin-bottom: 12px; }
+    .qr-sub-actions {
+      display: flex; justify-content: center; gap: 14px;
+      font-family: var(--mono); font-size: 10.5px; color: var(--muted);
+    }
+    .qr-sub-actions button {
+      background: none; border: none; padding: 4px 2px; cursor: pointer;
+      border-bottom: 1px solid transparent; transition: all 0.15s ease;
+    }
+    .qr-sub-actions button:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* QR Zoom Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 15, 14, 0.72);
+      backdrop-filter: blur(6px); z-index: 150;
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff; color: #141413; border-radius: 16px;
+      padding: 28px; text-align: center; max-width: 380px; width: 100%;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-box img { width: 280px; height: 280px; max-width: 100%; display: block; margin: 0 auto 14px; }
+    .modal-box .btn-close {
+      margin-top: 12px; padding: 10px 20px; border-radius: 8px;
+      border: 1px solid #dedad0; background: #f6f4ef; color: #141413;
+      font-size: 13px; font-weight: 500; cursor: pointer;
     }
 
     /* Footer */
     footer {
-      padding: 64px 0 88px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 16px;
+      padding: 58px 0 92px;
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 18px;
     }
-    .foot-name {
-      font-size: 14px;
-      font-weight: 500;
-      margin-bottom: 4px;
-    }
+    .foot-name { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
     .foot-meta {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--subtle);
+      font-family: var(--mono); font-size: 11px; color: var(--subtle);
     }
     .foot-meta a:hover { color: var(--ink); text-decoration: underline; }
 
-    /* Floating Studio Memo Chat Widget */
+    /* Floating Chat Launcher & Studio Memo Composer */
     .chat-fab {
-      position: fixed;
-      right: 24px;
-      bottom: 24px;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 12px 18px;
-      border-radius: 999px;
-      background: var(--ink);
-      color: #fff;
+      position: fixed; right: 24px; bottom: 24px;
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 12px 18px; min-height: 46px; border-radius: 999px;
+      background: var(--ink); color: var(--ink-inv);
       border: 1px solid var(--ink);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      box-shadow: 0 12px 32px rgba(20, 20, 19, 0.16);
-      z-index: 40;
-      transition: transform 0.14s ease;
+      font-size: 13.5px; font-weight: 500; cursor: pointer;
+      box-shadow: var(--shadow-lg); z-index: 80;
+      transition: transform 0.16s var(--ease);
     }
     .chat-fab:hover { transform: translateY(-2px); }
     .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: var(--online);
-      display: inline-block;
+      width: 7px; height: 7px; border-radius: 999px;
+      background: var(--online); display: inline-block;
     }
 
     .chat-panel {
-      position: fixed;
-      right: 24px;
-      bottom: 78px;
-      width: min(352px, calc(100vw - 32px));
+      position: fixed; right: 24px; bottom: 82px;
+      width: min(378px, calc(100vw - 32px));
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 20px;
-      box-shadow: 0 18px 44px rgba(20, 20, 19, 0.12);
-      z-index: 50;
-      display: none;
-      flex-direction: column;
-      gap: 10px;
+      border-radius: 14px; padding: 18px 20px;
+      box-shadow: var(--shadow-lg); z-index: 90;
+      display: none; flex-direction: column; gap: 10px;
     }
-    .chat-panel.open { display: flex; }
-    .chat-head {
+    .chat-panel.open {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 2px;
+      animation: rise 0.22s var(--ease) forwards;
+    }
+    .chat-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border);
     }
     .chat-who {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 600;
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 13.5px; font-weight: 600;
     }
-    .chat-tag {
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      color: var(--subtle);
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
+    .chat-close {
+      width: 30px; height: 30px; border-radius: 6px;
+      background: none; border: 1px solid transparent;
+      font-size: 18px; line-height: 1; color: var(--subtle);
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
     }
-    .chat-x {
-      background: none;
-      border: none;
-      font-size: 18px;
-      line-height: 1;
-      color: var(--subtle);
-      cursor: pointer;
-      padding: 0 2px;
+    .chat-close:hover { color: var(--ink); border-color: var(--border); }
+
+    .topic-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .topic-chip {
+      padding: 5px 10px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--bg);
+      font-family: var(--mono); font-size: 10.5px; color: var(--muted);
+      cursor: pointer; transition: all 0.14s ease;
     }
-    .chat-x:hover { color: var(--ink); }
-    .chat-panel .field { width: 100%; border-radius: 6px; padding: 9px 12px; font-size: 12.5px; }
-    .chat-panel textarea { min-height: 84px; resize: vertical; }
-    .chat-actions { display: flex; gap: 8px; }
-    .chat-actions .btn { padding: 10px 14px; font-size: 12.5px; border-radius: 6px; }
-    .chat-status {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--online);
-      min-height: 14px;
+    .topic-chip:hover { color: var(--ink); border-color: var(--border-strong); }
+    .topic-chip[aria-pressed="true"] {
+      background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
     }
 
-    @media (max-width: 900px) {
-      .hero { padding: 64px 0 56px; }
-      .row {
-        grid-template-columns: 38px 1fr auto;
-        gap: 12px 16px;
-        padding: 20px 0;
+    .chat-label {
+      display: block; font-family: var(--mono); font-size: 10px;
+      letter-spacing: 0.1em; color: var(--subtle); margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+    .chat-panel .field { width: 100%; border-radius: 7px; padding: 9px 11px; font-size: 13px; min-height: 38px; }
+    .chat-panel textarea { min-height: 82px; resize: vertical; }
+    .chat-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 2px; }
+    .chat-actions .btn { padding: 10px 12px; min-height: 40px; font-size: 12.5px; border-radius: 7px; }
+    .chat-foot-action {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--mono); font-size: 10.5px; color: var(--subtle);
+    }
+    .chat-foot-action button {
+      background: none; border: none; padding: 2px 0; cursor: pointer;
+      color: var(--muted); border-bottom: 1px solid transparent;
+    }
+    .chat-foot-action button:hover { color: var(--ink); border-color: var(--ink); }
+
+    /* Minimal Toast */
+    .toast {
+      position: fixed; left: 24px; bottom: 24px;
+      background: var(--ink); color: var(--ink-inv);
+      padding: 10px 16px; border-radius: 8px;
+      font-family: var(--mono); font-size: 12px;
+      box-shadow: var(--shadow-lg); z-index: 160;
+      opacity: 0; transform: translateY(10px); pointer-events: none;
+      transition: all 0.22s var(--ease);
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 920px) {
+      .hero { grid-template-columns: 1fr; padding: 58px 0 52px; gap: 36px; }
+      .hero-meta {
+        border-left: none; border-top: 1px solid var(--border);
+        padding-left: 0; padding-top: 22px;
+        flex-direction: row; flex-wrap: wrap; gap: 20px 32px;
       }
+      .stat-line { border-bottom: none; padding-bottom: 0; flex-direction: column; gap: 4px; }
+      .proj-trigger { grid-template-columns: 38px 1fr auto; gap: 10px 14px; padding: 20px 0; }
       .row-desc { grid-column: 2 / 4; order: 3; }
       .row-meta { display: none; }
-      .support-card {
-        grid-template-columns: 1fr;
-        padding: 32px 24px;
-        gap: 32px;
-      }
-      nav { gap: 16px; }
+      .proj-details { padding-left: 0; grid-template-columns: 1fr; gap: 16px; }
+      .detail-actions { align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
+      .support-card { grid-template-columns: 1fr; padding: 30px 22px; gap: 30px; }
+      .kbd-hint { display: none; }
+      nav { gap: 14px; }
+      .nav-hide-sm { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-bar" id="scroll-bar" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
       <a class="brand" href="#">
-        <span class="brand-mark"></span>
+        <span class="brand-mark" aria-hidden="true"></span>
         <span>Nandakumar Alagu</span>
       </a>
-      <nav>
-        <a href="#work">Index</a>
-        <a href="#support">Support</a>
-        <button type="button" onclick="openChat()">Message</button>
+      <nav aria-label="Primary">
+        <a href="#work" data-nav="work">Index</a>
+        <a href="#support" data-nav="support">Support</a>
+        <button class="nav-action nav-hide-sm" type="button" onclick="openChat()">Message</button>
         <a class="nav-mono" href="https://github.com/nandakumarjobs9090-png" target="_blank" rel="noopener">GitHub ↗</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+          <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    <main>
-      <section class="hero">
-        <div class="eyebrow"><span class="dot"></span><span>Android · Wearables · Local-First Software</span></div>
-        <h1>Software that <em>stays out of the way.</em></h1>
-        <p class="hero-sub">I design and build calm, open-source tools for Android TV, smartwatches, personal finance, and zero-cost automation — no ads, no tracking, no accounts.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#support"><span class="dot"></span><span>Buy me a coffee</span></a>
-          <button class="btn btn-outline" type="button" onclick="openChat()">Write a note ↗</button>
-        </div>
-      </section>
-
-      <section id="work" class="index-sec">
-        <div class="index-head">
-          <strong>SELECTED WORK</strong>
-          <span>06 PUBLIC REPOSITORIES</span>
-        </div>
-
-        <a class="row" href="https://github.com/nandakumarjobs9090-png/Alagu_TV" target="_blank" rel="noopener">
-          <span class="row-num">01</span>
-          <span class="row-title">Alagu TV</span>
-          <span class="row-desc">Calm, family-friendly M3U IPTV player for Android &amp; Android TV with profiles &amp; gestures.</span>
-          <span class="row-right"><span class="row-meta">KOTLIN · ★ 4</span><span class="row-arrow">↗</span></span>
-        </a>
-
-        <a class="row" href="https://github.com/nandakumarjobs9090-png/Cathode" target="_blank" rel="noopener">
-          <span class="row-num">02</span>
-          <span class="row-title">Cathode 2.0</span>
-          <span class="row-desc">Fast, no-root Wi-Fi control for Google TV, Android TV &amp; Fire TV — debloat, cast &amp; sideload.</span>
-          <span class="row-right"><span class="row-meta">KOTLIN · ADB</span><span class="row-arrow">↗</span></span>
-        </a>
-
-        <a class="row" href="https://github.com/nandakumarjobs9090-png/D_Wear" target="_blank" rel="noopener">
-          <span class="row-num">03</span>
-          <span class="row-title">D_Wear</span>
-          <span class="row-desc">Open-source companion for DIZO Watch R Talk Go — watch faces &amp; live nav without GPS.</span>
-          <span class="row-right"><span class="row-meta">KOTLIN · BLE</span><span class="row-arrow">↗</span></span>
-        </a>
-
-        <a class="row" href="https://github.com/nandakumarjobs9090-png/talktofit-3d-exercises" target="_blank" rel="noopener">
-          <span class="row-num">04</span>
-          <span class="row-title">TalkToFit 3D</span>
-          <span class="row-desc">680 exercises in 3D on male and female bodies for web, iPhone and Android.</span>
-          <span class="row-right"><span class="row-meta">PYTHON · 3D</span><span class="row-arrow">↗</span></span>
-        </a>
-
-        <a class="row" href="https://github.com/nandakumarjobs9090-png/Expense-tracker" target="_blank" rel="noopener">
-          <span class="row-num">05</span>
-          <span class="row-title">IN N OUT</span>
-          <span class="row-desc">Private, offline-first Android expense tracker with receipt scanning and PDF reports.</span>
-          <span class="row-right"><span class="row-meta">KOTLIN · LOCAL</span><span class="row-arrow">↗</span></span>
-        </a>
-
-        <a class="row" href="https://github.com/nandakumarjobs9090-png/Job_Spy" target="_blank" rel="noopener">
-          <span class="row-num">06</span>
-          <span class="row-title">Job_Spy</span>
-          <span class="row-desc">Zero-cost Telegram and GitHub Actions job discovery and CV tailoring bot.</span>
-          <span class="row-right"><span class="row-meta">PYTHON · ACTIONS</span><span class="row-arrow">↗</span></span>
-        </a>
-      </section>
-
-      <section id="support">
-        <div class="support-card">
-          <div>
-            <div class="support-label">SUPPORT</div>
-            <h2>Buy me a coffee, directly.</h2>
-            <p class="support-copy">Everything here is free and ad-free. If a project saved you time, send a tip straight via UPI — no middleman fees.</p>
-
-            <div class="amt-row" id="amt-row">
-              <button class="amt-btn" type="button" data-amt="50">₹50</button>
-              <button class="amt-btn active" type="button" data-amt="100">₹100</button>
-              <button class="amt-btn" type="button" data-amt="250">₹250</button>
-              <button class="amt-btn" type="button" data-amt="500">₹500</button>
-              <button class="amt-btn" type="button" id="custom-toggle">Custom</button>
-            </div>
-
-            <div class="extra-row">
-              <input id="custom-amt" class="field" type="number" min="1" placeholder="Amount (₹)" style="width:126px;display:none;" />
-              <input id="supporter-note" class="field" type="text" placeholder="Optional note (e.g. Thanks for Alagu TV)" style="flex:1;min-width:210px;" />
-            </div>
-
-            <div class="upi-bar">
-              <span class="upi-id">a.9774-1@wahdfcbank</span>
-              <button class="copy-btn" type="button" onclick="copyUpi()">COPY</button>
-            </div>
-
-            <div>
-              <a id="upi-pay-link" class="btn btn-primary" href="upi://pay?pa=a.9774-1@wahdfcbank&pn=Nandakumar%20Alagu&am=100&cu=INR&tn=Buy%20me%20a%20coffee">Send ₹100 via UPI app  ↗</a>
-            </div>
-            <div class="support-status" id="support-status"></div>
-          </div>
-
-          <div class="qr-card">
-            <div class="qr-frame">
-              <img id="upi-qr" alt="UPI QR code for a.9774-1@wahdfcbank" src="" />
-            </div>
-            <div class="qr-amount" id="qr-amount-label">₹100  ·  SCAN TO PAY</div>
-            <div class="qr-apps">GPay · PhonePe · Paytm · BHIM</div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer>
+  <main id="main" class="wrap">
+    <section class="hero">
       <div>
-        <div class="foot-name">© 2027 Nandakumar Alagu</div>
-        <div class="foot-meta">
-          <a href="mailto:nandakumarjobs9090@gmail.com">nandakumarjobs9090@gmail.com</a>
-          &nbsp;·&nbsp;
-          <a href="https://github.com/nandakumarjobs9090-png?tab=repositories" target="_blank" rel="noopener">github.com/nandakumarjobs9090-png</a>
+        <div class="eyebrow reveal"><span class="dot" aria-hidden="true"></span><span>Android · Wearables · Local-First Software</span></div>
+        <h1 class="reveal reveal-d1">Software that <em>stays out of the way.</em></h1>
+        <p class="hero-sub reveal reveal-d2">I design and build calm, open-source tools for Android TV, smartwatches, personal finance, and zero-cost automation — no ads, no tracking, no accounts.</p>
+        <div class="cta-row reveal reveal-d3">
+          <a class="btn btn-primary" href="#support"><span class="dot" aria-hidden="true"></span><span>Buy me a coffee</span></a>
+          <button class="btn btn-outline" type="button" onclick="openChat()">Write a note ↗</button>
+          <span class="kbd-hint">Press <kbd>M</kbd> to message</span>
         </div>
       </div>
-      <div class="foot-meta">Designed in Figma · Zero trackers</div>
-    </footer>
+
+      <aside class="hero-meta reveal reveal-d3" aria-label="Portfolio summary">
+        <div class="stat-line">
+          <span class="stat-k">Public repos</span>
+          <span class="stat-v" id="stat-repos">16</span>
+        </div>
+        <div class="stat-line">
+          <span class="stat-k">GitHub stars</span>
+          <span class="stat-v" id="stat-stars">4</span>
+        </div>
+        <div class="stat-line">
+          <span class="stat-k">Ads &amp; trackers</span>
+          <span class="stat-v">0</span>
+        </div>
+      </aside>
+    </section>
+
+    <section id="work" class="index-sec" aria-labelledby="work-heading">
+      <div class="index-toolbar">
+        <strong class="section-kicker" id="work-heading">SELECTED WORK</strong>
+        <div class="filter-group" role="group" aria-label="Filter projects">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" type="button" data-filter="android" aria-pressed="false">Android &amp; TV</button>
+          <button class="filter-btn" type="button" data-filter="wearables" aria-pressed="false">Wearables</button>
+          <button class="filter-btn" type="button" data-filter="python" aria-pressed="false">Python &amp; 3D</button>
+        </div>
+      </div>
+
+      <div id="project-list">
+        <!-- 01 -->
+        <article class="proj" data-repo="Alagu_TV" data-cat="android" data-open="false">
+          <button class="proj-trigger" type="button" aria-expanded="false" onclick="toggleProject(this)">
+            <span class="row-num">01</span>
+            <span class="row-title">Alagu TV</span>
+            <span class="row-desc">Calm, family-friendly M3U IPTV player for Android &amp; Android TV with profiles &amp; gestures.</span>
+            <span class="row-right"><span class="row-meta" data-meta="Alagu_TV">KOTLIN · ★ 4</span><span class="row-chev" aria-hidden="true">+</span></span>
+          </button>
+          <div class="proj-panel"><div class="proj-panel-inner">
+            <div class="proj-details">
+              <div>
+                <p class="detail-text">Designed for distraction-free living-room viewing. Supports custom M3U playlists, separate profiles, gesture playback controls, Media3/ExoPlayer, and built-in updates.</p>
+                <div class="detail-tags"><span class="tag">Kotlin</span><span class="tag">Android TV</span><span class="tag">Media3</span><span class="tag">IPTV</span></div>
+              </div>
+              <div class="detail-actions">
+                <a class="btn btn-primary" href="https://github.com/nandakumarjobs9090-png/Alagu_TV" target="_blank" rel="noopener">Open repository ↗</a>
+                <button class="btn btn-outline" type="button" onclick="copyText('https://github.com/nandakumarjobs9090-png/Alagu_TV.git', 'Copied clone URL')">Copy clone URL</button>
+              </div>
+            </div>
+          </div></div>
+        </article>
+
+        <!-- 02 -->
+        <article class="proj" data-repo="Cathode" data-cat="android" data-open="false">
+          <button class="proj-trigger" type="button" aria-expanded="false" onclick="toggleProject(this)">
+            <span class="row-num">02</span>
+            <span class="row-title">Cathode 2.0</span>
+            <span class="row-desc">Fast, no-root Wi-Fi control for Google TV, Android TV &amp; Fire TV — debloat, cast &amp; sideload.</span>
+            <span class="row-right"><span class="row-meta" data-meta="Cathode">KOTLIN · ADB</span><span class="row-chev" aria-hidden="true">+</span></span>
+          </button>
+          <div class="proj-panel"><div class="proj-panel-inner">
+            <div class="proj-details">
+              <div>
+                <p class="detail-text">Control your TV from your phone over local Wi-Fi using ADB — safely disable bloatware, swap launchers, cast, transfer files, sideload APKs, and run shell commands with full Undo history.</p>
+                <div class="detail-tags"><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">ADB</span><span class="tag">No Root</span></div>
+              </div>
+              <div class="detail-actions">
+                <a class="btn btn-primary" href="https://github.com/nandakumarjobs9090-png/Cathode" target="_blank" rel="noopener">Open repository ↗</a>
+                <button class="btn btn-outline" type="button" onclick="copyText('https://github.com/nandakumarjobs9090-png/Cathode.git', 'Copied clone URL')">Copy clone URL</button>
+              </div>
+            </div>
+          </div></div>
+        </article>
+
+        <!-- 03 -->
+        <article class="proj" data-repo="D_Wear" data-cat="wearables android" data-open="false">
+          <button class="proj-trigger" type="button" aria-expanded="false" onclick="toggleProject(this)">
+            <span class="row-num">03</span>
+            <span class="row-title">D_Wear</span>
+            <span class="row-desc">Open-source companion for DIZO Watch R Talk Go — watch faces &amp; live nav without GPS.</span>
+            <span class="row-right"><span class="row-meta" data-meta="D_Wear">KOTLIN · BLE</span><span class="row-chev" aria-hidden="true">+</span></span>
+          </button>
+          <div class="proj-panel"><div class="proj-panel-inner">
+            <div class="proj-details">
+              <div>
+                <p class="detail-text">100% local, no-account replacement companion app with health sync, notifications, an on-device watch face studio, and OpenStreetMap/OSRM live map navigation pushed straight to the watch over BLE.</p>
+                <div class="detail-tags"><span class="tag">Kotlin</span><span class="tag">BLE</span><span class="tag">Room</span><span class="tag">Reverse Engineering</span></div>
+              </div>
+              <div class="detail-actions">
+                <a class="btn btn-primary" href="https://github.com/nandakumarjobs9090-png/D_Wear" target="_blank" rel="noopener">Open repository ↗</a>
+                <button class="btn btn-outline" type="button" onclick="copyText('https://github.com/nandakumarjobs9090-png/D_Wear.git', 'Copied clone URL')">Copy clone URL</button>
+              </div>
+            </div>
+          </div></div>
+        </article>
+
+        <!-- 04 -->
+        <article class="proj" data-repo="talktofit-3d-exercises" data-cat="python" data-open="false">
+          <button class="proj-trigger" type="button" aria-expanded="false" onclick="toggleProject(this)">
+            <span class="row-num">04</span>
+            <span class="row-title">TalkToFit 3D</span>
+            <span class="row-desc">680 exercises in 3D on male and female bodies for web, iPhone and Android.</span>
+            <span class="row-right"><span class="row-meta" data-meta="talktofit-3d-exercises">PYTHON · 3D</span><span class="row-chev" aria-hidden="true">+</span></span>
+          </button>
+          <div class="proj-panel"><div class="proj-panel-inner">
+            <div class="proj-details">
+              <div>
+                <p class="detail-text">A cross-platform library of 680 animated 3D exercises built for clear movement guidance across web browsers, iOS, and Android apps.</p>
+                <div class="detail-tags"><span class="tag">Python</span><span class="tag">3D</span><span class="tag">Web</span><span class="tag">Mobile</span></div>
+              </div>
+              <div class="detail-actions">
+                <a class="btn btn-primary" href="https://github.com/nandakumarjobs9090-png/talktofit-3d-exercises" target="_blank" rel="noopener">Open repository ↗</a>
+                <button class="btn btn-outline" type="button" onclick="copyText('https://github.com/nandakumarjobs9090-png/talktofit-3d-exercises.git', 'Copied clone URL')">Copy clone URL</button>
+              </div>
+            </div>
+          </div></div>
+        </article>
+
+        <!-- 05 -->
+        <article class="proj" data-repo="Expense-tracker" data-cat="android" data-open="false">
+          <button class="proj-trigger" type="button" aria-expanded="false" onclick="toggleProject(this)">
+            <span class="row-num">05</span>
+            <span class="row-title">IN N OUT</span>
+            <span class="row-desc">Private, offline-first Android expense tracker with receipt scanning and PDF reports.</span>
+            <span class="row-right"><span class="row-meta" data-meta="Expense-tracker">KOTLIN · LOCAL</span><span class="row-chev" aria-hidden="true">+</span></span>
+          </button>
+          <div class="proj-panel"><div class="proj-panel-inner">
+            <div class="proj-details">
+              <div>
+                <p class="detail-text">Keep all financial data on your own phone. Includes smart transaction capture, receipt scanning, budgets, recurring payments, spending insights, and exportable PDF reports.</p>
+                <div class="detail-tags"><span class="tag">Kotlin</span><span class="tag">Offline-First</span><span class="tag">Budgets</span><span class="tag">PDF Export</span></div>
+              </div>
+              <div class="detail-actions">
+                <a class="btn btn-primary" href="https://github.com/nandakumarjobs9090-png/Expense-tracker" target="_blank" rel="noopener">Open repository ↗</a>
+                <button class="btn btn-outline" type="button" onclick="copyText('https://github.com/nandakumarjobs9090-png/Expense-tracker.git', 'Copied clone URL')">Copy clone URL</button>
+              </div>
+            </div>
+          </div></div>
+        </article>
+
+        <!-- 06 -->
+        <article class="proj" data-repo="Job_Spy" data-cat="python" data-open="false">
+          <button class="proj-trigger" type="button" aria-expanded="false" onclick="toggleProject(this)">
+            <span class="row-num">06</span>
+            <span class="row-title">Job_Spy</span>
+            <span class="row-desc">Zero-cost Telegram and GitHub Actions job discovery and CV tailoring bot.</span>
+            <span class="row-right"><span class="row-meta" data-meta="Job_Spy">PYTHON · ACTIONS</span><span class="row-chev" aria-hidden="true">+</span></span>
+          </button>
+          <div class="proj-panel"><div class="proj-panel-inner">
+            <div class="proj-details">
+              <div>
+                <p class="detail-text">Runs completely on GitHub Actions free tier ($0/mo). Finds relevant roles, sends structured alerts to Telegram, and helps tailor CVs strictly from your real experience.</p>
+                <div class="detail-tags"><span class="tag">Python</span><span class="tag">GitHub Actions</span><span class="tag">Telegram</span><span class="tag">$0/mo</span></div>
+              </div>
+              <div class="detail-actions">
+                <a class="btn btn-primary" href="https://github.com/nandakumarjobs9090-png/Job_Spy" target="_blank" rel="noopener">Open repository ↗</a>
+                <button class="btn btn-outline" type="button" onclick="copyText('https://github.com/nandakumarjobs9090-png/Job_Spy.git', 'Copied clone URL')">Copy clone URL</button>
+              </div>
+            </div>
+          </div></div>
+        </article>
+      </div>
+
+      <div class="more-link-row">
+        <span>Also shipping: <a class="text-link" href="https://github.com/nandakumarjobs9090-png/CamCue" target="_blank" rel="noopener">CamCue</a>, <a class="text-link" href="https://github.com/nandakumarjobs9090-png/P12-PFX-Crtificate-extractor" target="_blank" rel="noopener">P12/PFX Extractor</a>, <a class="text-link" href="https://github.com/nandakumarjobs9090-png/Expairy_Tracker" target="_blank" rel="noopener">Freshly</a> &amp; <a class="text-link" href="https://github.com/nandakumarjobs9090-png/sayit" target="_blank" rel="noopener">sayit</a>.</span>
+        <a class="text-link" href="https://github.com/nandakumarjobs9090-png?tab=repositories" target="_blank" rel="noopener">Browse all repositories ↗</a>
+      </div>
+    </section>
+
+    <section id="support" class="support-sec" aria-labelledby="support-heading">
+      <div class="support-card">
+        <div>
+          <div class="support-label">SUPPORT</div>
+          <h2 id="support-heading">Buy me a coffee, directly.</h2>
+          <p class="support-copy">Every tool here is free and ad-free. If one saved you time, send a tip straight via UPI — zero platform cut.</p>
+
+          <div class="amt-row" role="group" aria-label="Select coffee amount">
+            <button class="amt-btn" type="button" data-amt="50" aria-pressed="false">₹50</button>
+            <button class="amt-btn" type="button" data-amt="100" aria-pressed="true">₹100</button>
+            <button class="amt-btn" type="button" data-amt="250" aria-pressed="false">₹250</button>
+            <button class="amt-btn" type="button" data-amt="500" aria-pressed="false">₹500</button>
+            <button class="amt-btn" type="button" id="custom-toggle" aria-pressed="false">Custom</button>
+          </div>
+
+          <div class="extra-row">
+            <input id="custom-amt" class="field" type="number" inputmode="numeric" min="1" max="100000" placeholder="Amount (₹)" aria-label="Custom amount in rupees" style="width:132px;display:none;" />
+            <input id="supporter-note" class="field" type="text" maxlength="60" placeholder="Optional note (e.g. Thanks for Alagu TV)" aria-label="Optional payment note" style="flex:1;min-width:210px;" />
+          </div>
+          <div class="field-error" id="amt-error" role="alert"></div>
+
+          <div class="upi-bar">
+            <span class="upi-id">a.9774-1@wahdfcbank</span>
+            <button class="copy-chip" id="upi-copy-btn" type="button" onclick="copyUpi()">COPY</button>
+          </div>
+
+          <div class="pay-actions">
+            <a id="upi-pay-link" class="btn btn-primary" href="upi://pay?pa=a.9774-1@wahdfcbank&pn=Nandakumar%20Alagu&am=100&cu=INR&tn=Buy%20me%20a%20coffee">Send ₹100 via UPI app ↗</a>
+          </div>
+          <div class="pay-note">On desktop, scan the QR code with any UPI app. On mobile, tap the button above.</div>
+        </div>
+
+        <div class="qr-card">
+          <div class="qr-frame" role="button" tabindex="0" aria-label="Enlarge UPI QR code" onclick="openQrModal()" onkeydown="if(event.key==='Enter'||event.key===' ')openQrModal()">
+            <img id="upi-qr" alt="UPI QR code for a.9774-1@wahdfcbank" src="" />
+          </div>
+          <div class="qr-amount" id="qr-amount-label">₹100 · SCAN TO PAY</div>
+          <div class="qr-apps">GPay · PhonePe · Paytm · BHIM</div>
+          <div class="qr-sub-actions">
+            <button type="button" onclick="openQrModal()">Enlarge</button>
+            <button type="button" onclick="downloadQr()">Download PNG</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div>
+      <div class="foot-name">© 2027 Nandakumar Alagu</div>
+      <div class="foot-meta">
+        <a href="mailto:nandakumarjobs9090@gmail.com">nandakumarjobs9090@gmail.com</a>
+        &nbsp;·&nbsp;
+        <a href="https://github.com/nandakumarjobs9090-png" target="_blank" rel="noopener">github.com/nandakumarjobs9090-png</a>
+      </div>
+    </div>
+    <div class="foot-meta">Designed in Figma · Zero trackers</div>
+  </footer>
+
+  <!-- QR Zoom Modal -->
+  <div class="modal-backdrop" id="qr-modal" role="dialog" aria-modal="true" aria-label="Enlarged UPI QR code" onclick="if(event.target===this)closeQrModal()">
+    <div class="modal-box">
+      <img id="upi-qr-large" alt="Enlarged UPI QR code for a.9774-1@wahdfcbank" src="" />
+      <div style="font-family:var(--mono);font-size:12px;font-weight:500;" id="qr-modal-label">₹100 · a.9774-1@wahdfcbank</div>
+      <button class="btn-close" type="button" onclick="closeQrModal()">Close</button>
+    </div>
   </div>
 
-  <!-- Minimal floating chat composer -->
-  <button class="chat-fab" type="button" onclick="toggleChat()" aria-label="Open message composer">
-    <span class="status-dot"></span>
+  <!-- Floating Message Button -->
+  <button class="chat-fab" id="chat-fab" type="button" aria-expanded="false" aria-controls="chat-panel" onclick="toggleChat()">
+    <span class="status-dot" aria-hidden="true"></span>
     <span>Message</span>
   </button>
 
-  <div class="chat-panel" id="chat-panel" role="dialog" aria-label="Message Nandakumar">
+  <!-- Studio Memo Email Composer -->
+  <div class="chat-panel" id="chat-panel" role="dialog" aria-modal="false" aria-label="Message Nandakumar via email">
     <div class="chat-head">
-      <span class="chat-who"><span class="status-dot"></span><span>Message Nandakumar</span></span>
-      <span class="chat-tag">EMAIL <button class="chat-x" type="button" onclick="toggleChat()" aria-label="Close">×</button></span>
+      <span class="chat-who"><span class="status-dot" aria-hidden="true"></span><span>Message Nandakumar</span></span>
+      <button class="chat-close" type="button" onclick="closeChat()" aria-label="Close message composer">×</button>
     </div>
-    <input id="chat-name" class="field" type="text" placeholder="Your name" />
-    <input id="chat-email" class="field" type="email" placeholder="Your email (optional)" />
-    <textarea id="chat-msg" class="field" placeholder="Ask about a repo, idea, or collab…"></textarea>
+
+    <div class="topic-row" role="group" aria-label="Message topic">
+      <button class="topic-chip" type="button" data-topic="Question" aria-pressed="true">Question</button>
+      <button class="topic-chip" type="button" data-topic="Bug report" aria-pressed="false">Bug</button>
+      <button class="topic-chip" type="button" data-topic="Collaboration" aria-pressed="false">Collab</button>
+      <button class="topic-chip" type="button" data-topic="Hello" aria-pressed="false">Say hi</button>
+    </div>
+
+    <div>
+      <label class="chat-label" for="chat-name">Name</label>
+      <input id="chat-name" class="field" type="text" placeholder="Your name" autocomplete="name" />
+    </div>
+    <div>
+      <label class="chat-label" for="chat-email">Reply-to email (optional)</label>
+      <input id="chat-email" class="field" type="email" placeholder="you@example.com" autocomplete="email" />
+    </div>
+    <div>
+      <label class="chat-label" for="chat-msg">Message</label>
+      <textarea id="chat-msg" class="field" placeholder="Ask about a repo, share feedback, or pitch an idea…"></textarea>
+    </div>
+
     <div class="chat-actions">
-      <button class="btn btn-primary" type="button" style="flex:1;" onclick="sendChatEmail()">Send to email  ↗</button>
-      <button class="btn btn-outline" type="button" onclick="copyChatMsg()">Copy</button>
+      <button class="btn btn-primary" type="button" onclick="sendViaMailApp()">Mail app ↗</button>
+      <button class="btn btn-outline" type="button" onclick="sendViaGmail()">Open Gmail ↗</button>
     </div>
-    <div class="chat-status" id="chat-status"></div>
+    <div class="chat-foot-action">
+      <span>Sends to nandakumarjobs9090@gmail.com</span>
+      <button type="button" onclick="copyChatMsg()">Copy text</button>
+    </div>
   </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     const UPI_ID = "a.9774-1@wahdfcbank";
     const UPI_NAME = "Nandakumar Alagu";
     const EMAIL = "nandakumarjobs9090@gmail.com";
-    let selectedAmt = 100;
+    const GH_USER = "nandakumarjobs9090-png";
 
+    let selectedAmt = 100;
+    let selectedTopic = "Question";
+    let toastTimer = null;
+
+    /* Toast feedback */
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function copyText(value, label) {
+      navigator.clipboard.writeText(value).then(() => showToast(label || "Copied"));
+    }
+
+    /* Theme toggle with persistence */
+    const html = document.documentElement;
+    const themeMeta = document.getElementById("theme-color-meta");
+    const themeIcon = document.getElementById("theme-icon");
+
+    function applyTheme(t) {
+      html.setAttribute("data-theme", t);
+      themeMeta.setAttribute("content", t === "dark" ? "#0f0f0e" : "#f6f4ef");
+      themeIcon.innerHTML = t === "dark"
+        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'
+        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      localStorage.setItem("theme", t);
+    }
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+      applyTheme("dark");
+    }
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      applyTheme(html.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    /* Scroll progress hairline & active nav highlight */
+    const scrollBar = document.getElementById("scroll-bar");
+    const navWork = document.querySelector('[data-nav="work"]');
+    const navSupport = document.querySelector('[data-nav="support"]');
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement;
+      const pct = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+      scrollBar.style.width = (pct * 100).toFixed(2) + "%";
+      const supportTop = document.getElementById("support").getBoundingClientRect().top;
+      const workTop = document.getElementById("work").getBoundingClientRect().top;
+      navWork.setAttribute("aria-current", workTop < 220 && supportTop > 260 ? "true" : "false");
+      navSupport.setAttribute("aria-current", supportTop <= 260 ? "true" : "false");
+    }, { passive: true });
+
+    /* Project Accordion */
+    function toggleProject(btn) {
+      const card = btn.closest(".proj");
+      const open = card.getAttribute("data-open") === "true";
+      card.setAttribute("data-open", String(!open));
+      btn.setAttribute("aria-expanded", String(!open));
+    }
+
+    /* Project Category Filter */
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const filter = btn.dataset.filter;
+        document.querySelectorAll(".proj").forEach((p) => {
+          const cats = (p.dataset.cat || "").split(" ");
+          const match = filter === "all" || cats.includes(filter);
+          p.classList.toggle("hidden", !match);
+        });
+      });
+    });
+
+    /* Live GitHub Metadata Hydrator (graceful fallback if rate-limited) */
+    fetch(`https://api.github.com/users/${GH_USER}/repos?per_page=100`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((repos) => {
+        if (!Array.isArray(repos)) return;
+        const pub = repos.filter((r) => !r.private);
+        const totalStars = pub.reduce((acc, r) => acc + (r.stargazerCount || r.stargazers_count || 0), 0);
+        document.getElementById("stat-repos").textContent = String(pub.length);
+        document.getElementById("stat-stars").textContent = String(totalStars);
+        pub.forEach((repo) => {
+          const slot = document.querySelector(`[data-meta="${repo.name}"]`);
+          if (!slot) return;
+          const lang = (repo.language || "").toUpperCase();
+          const stars = repo.stargazers_count || 0;
+          const parts = [];
+          if (lang) parts.push(lang);
+          if (stars > 0) parts.push(`★ ${stars}`);
+          if (parts.length) slot.textContent = parts.join(" · ");
+        });
+      })
+      .catch(() => {});
+
+    /* UPI Buy Me a Coffee */
     function buildUpiUri(amount, note) {
       const p = new URLSearchParams({
         pa: UPI_ID,
@@ -669,35 +1041,54 @@
       return "upi://pay?" + p.toString();
     }
 
+    function getActiveAmount() {
+      const customInp = document.getElementById("custom-amt");
+      const err = document.getElementById("amt-error");
+      if (customInp.style.display !== "none") {
+        const val = customInp.value.trim();
+        if (!val) { err.textContent = ""; return selectedAmt; }
+        const n = Math.round(Number(val));
+        if (!Number.isFinite(n) || n < 1 || n > 100000) {
+          err.textContent = "Enter an amount between ₹1 and ₹100,000.";
+          return null;
+        }
+        err.textContent = "";
+        return n;
+      }
+      err.textContent = "";
+      return selectedAmt;
+    }
+
     function refreshUpi() {
-      const customInput = document.getElementById("custom-amt");
-      const raw = customInput.style.display !== "none" ? Number(customInput.value) : 0;
-      const amt = raw > 0 ? Math.round(raw) : selectedAmt;
+      const amt = getActiveAmount();
+      if (amt === null) return;
       const note = document.getElementById("supporter-note").value;
       const uri = buildUpiUri(amt, note);
-
+      const qrSmall = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=4&color=141413&bgcolor=ffffff&data=${encodeURIComponent(uri)}`;
+      const qrLarge = `https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=8&color=141413&bgcolor=ffffff&data=${encodeURIComponent(uri)}`;
       document.getElementById("upi-pay-link").href = uri;
-      document.getElementById("upi-pay-link").textContent = "Send ₹" + amt + " via UPI app  ↗";
-      document.getElementById("qr-amount-label").textContent = "₹" + amt + "  ·  SCAN TO PAY";
-      document.getElementById("upi-qr").src =
-        "https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=4&color=141413&bgcolor=ffffff&data=" +
-        encodeURIComponent(uri);
+      document.getElementById("upi-pay-link").textContent = `Send ₹${amt} via UPI app ↗`;
+      document.getElementById("qr-amount-label").textContent = `₹${amt} · SCAN TO PAY`;
+      document.getElementById("qr-modal-label").textContent = `₹${amt} · ${UPI_ID}`;
+      document.getElementById("upi-qr").src = qrSmall;
+      document.getElementById("upi-qr-large").src = qrLarge;
     }
 
     document.querySelectorAll("[data-amt]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".amt-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
+        document.querySelectorAll(".amt-btn").forEach((b) => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
         selectedAmt = Number(btn.dataset.amt);
-        document.getElementById("custom-amt").style.display = "none";
-        document.getElementById("custom-amt").value = "";
+        const inp = document.getElementById("custom-amt");
+        inp.style.display = "none";
+        inp.value = "";
         refreshUpi();
       });
     });
 
     document.getElementById("custom-toggle").addEventListener("click", (e) => {
-      document.querySelectorAll(".amt-btn").forEach((b) => b.classList.remove("active"));
-      e.currentTarget.classList.add("active");
+      document.querySelectorAll(".amt-btn").forEach((b) => b.setAttribute("aria-pressed", "false"));
+      e.currentTarget.setAttribute("aria-pressed", "true");
       const inp = document.getElementById("custom-amt");
       inp.style.display = "inline-block";
       inp.focus();
@@ -708,56 +1099,96 @@
     document.getElementById("supporter-note").addEventListener("input", refreshUpi);
 
     function copyUpi() {
+      const btn = document.getElementById("upi-copy-btn");
       navigator.clipboard.writeText(UPI_ID).then(() => {
-        const el = document.getElementById("support-status");
-        el.textContent = "Copied " + UPI_ID;
-        setTimeout(() => { el.textContent = ""; }, 2400);
+        btn.textContent = "COPIED";
+        btn.classList.add("done");
+        showToast(`Copied ${UPI_ID}`);
+        setTimeout(() => { btn.textContent = "COPY"; btn.classList.remove("done"); }, 2200);
       });
     }
 
-    function openChat() {
-      document.getElementById("chat-panel").classList.add("open");
-      document.getElementById("chat-msg").focus();
+    function openQrModal() {
+      document.getElementById("qr-modal").classList.add("open");
     }
-    function toggleChat() {
-      document.getElementById("chat-panel").classList.toggle("open");
+    function closeQrModal() {
+      document.getElementById("qr-modal").classList.remove("open");
+    }
+    function downloadQr() {
+      const url = document.getElementById("upi-qr-large").src;
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "nandakumar-upi-qr.png";
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.click();
+      showToast("Opened QR image to save");
     }
 
-    function getMessageData() {
+    /* Message Composer */
+    const panel = document.getElementById("chat-panel");
+    const fab = document.getElementById("chat-fab");
+
+    function openChat() {
+      panel.classList.add("open");
+      fab.setAttribute("aria-expanded", "true");
+      setTimeout(() => document.getElementById("chat-msg").focus(), 40);
+    }
+    function closeChat() {
+      panel.classList.remove("open");
+      fab.setAttribute("aria-expanded", "false");
+    }
+    function toggleChat() {
+      panel.classList.contains("open") ? closeChat() : openChat();
+    }
+
+    document.querySelectorAll(".topic-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".topic-chip").forEach((c) => c.setAttribute("aria-pressed", "false"));
+        chip.setAttribute("aria-pressed", "true");
+        selectedTopic = chip.dataset.topic;
+      });
+    });
+
+    function buildEmailPayload() {
       const name = document.getElementById("chat-name").value.trim() || "Visitor";
       const from = document.getElementById("chat-email").value.trim();
       const msg = document.getElementById("chat-msg").value.trim();
-      const subject = "Note from " + name + " — GitHub";
-      const body = msg + "\n\n—\n" + name + (from ? " (" + from + ")" : "");
+      const subject = `[${selectedTopic}] Note from ${name}`;
+      const body = `${msg}\n\n—\n${name}${from ? ` (${from})` : ""}\nSent from nandakumarjobs9090-png.github.io`;
       return { subject, body, msg };
     }
 
-    function sendChatEmail() {
-      const { subject, body, msg } = getMessageData();
-      const status = document.getElementById("chat-status");
-      if (!msg) {
-        status.textContent = "Write a quick message first.";
-        return;
-      }
-      status.textContent = "Opening email client…";
-      window.location.href =
-        "mailto:" + EMAIL +
-        "?subject=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(body);
+    function sendViaMailApp() {
+      const { subject, body, msg } = buildEmailPayload();
+      if (!msg) { showToast("Write a short message first"); document.getElementById("chat-msg").focus(); return; }
+      window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      showToast("Opening email app…");
+    }
+
+    function sendViaGmail() {
+      const { subject, body, msg } = buildEmailPayload();
+      if (!msg) { showToast("Write a short message first"); document.getElementById("chat-msg").focus(); return; }
+      const url = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.open(url, "_blank", "noopener");
+      showToast("Opened Gmail compose");
     }
 
     function copyChatMsg() {
-      const { subject, body, msg } = getMessageData();
-      const status = document.getElementById("chat-status");
-      if (!msg) {
-        status.textContent = "Nothing to copy yet.";
-        return;
-      }
-      navigator.clipboard.writeText("To: " + EMAIL + "\nSubject: " + subject + "\n\n" + body).then(() => {
-        status.textContent = "Copied message & email.";
-        setTimeout(() => { status.textContent = ""; }, 2400);
-      });
+      const { subject, body, msg } = buildEmailPayload();
+      if (!msg) { showToast("Nothing to copy yet"); return; }
+      copyText(`To: ${EMAIL}\nSubject: ${subject}\n\n${body}`, "Copied message & email");
     }
+
+    /* Keyboard shortcuts: M to open message, Escape to close overlays */
+    document.addEventListener("keydown", (e) => {
+      const tag = (document.activeElement?.tagName || "").toLowerCase();
+      if (e.key === "Escape") { closeQrModal(); closeChat(); }
+      if (e.key.toLowerCase() === "m" && !e.metaKey && !e.ctrlKey && !e.altKey && tag !== "input" && tag !== "textarea") {
+        e.preventDefault();
+        toggleChat();
+      }
+    });
 
     refreshUpi();
     if (window.location.hash === "#chat") openChat();
