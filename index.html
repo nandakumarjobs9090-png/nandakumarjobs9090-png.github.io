@@ -4,11 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Nandakumar Alagu — Apps, Wearables, 3D &amp; Automation</title>
-  <meta name="description" content="Explore live demos, GIFs, and screenshots of Alagu TV, D_Wear, TalkToFit 3D, Cathode 2.0, IN N OUT, and Job_Spy — built by Nandakumar Alagu." />
-  <meta name="theme-color" content="#0a0b10" />
+  <meta name="description" content="Explore bespoke visuals and open-source software for Android TV, wearables, 3D fitness, finance & automation by Nandakumar Alagu." />
+  <meta name="theme-color" content="#08090d" />
   <meta property="og:title" content="Nandakumar Alagu — Interactive Portfolio" />
-  <meta property="og:description" content="Live demos, GIFs, and open-source software for Android TV, wearables, 3D fitness, finance & automation." />
-  <meta property="og:image" content="https://raw.githubusercontent.com/nandakumarjobs9090-png/Alagu_TV/main/docs/screenshots/tv-2-home.png" />
+  <meta property="og:description" content="Open-source software for Android TV, wearables, 3D fitness, personal finance & automation." />
+  <meta property="og:image" content="https://nandakumarjobs9090-png.github.io/assets/alagu-tv.jpg" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310131c'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ff5a1f'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,17 +16,16 @@
   <style>
     :root {
       --bg: #08090d;
-      --bg-2: #0f1118;
-      --card: rgba(19, 22, 31, 0.86);
-      --border: rgba(255, 255, 255, 0.09);
-      --border-hi: rgba(255, 255, 255, 0.22);
+      --bg-2: #0b0d14;
+      --card: rgba(15, 18, 26, 0.9);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hi: rgba(255, 255, 255, 0.18);
       --text: #f4f6fb;
       --muted: #9da4b4;
       --subtle: #6e7688;
       --orange: #ff5a1f;
       --blue: #3b82f6;
       --mint: #10b981;
-      --amber: #f59e0b;
       --radius: 20px;
       --display: "Space Grotesk", sans-serif;
       --sans: "Inter", system-ui, sans-serif;
@@ -37,119 +36,86 @@
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      overflow-x: hidden;
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: var(--sans); overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; color: inherit; }
 
-    /* Live interactive background canvas */
     #bg-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0.55;
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: 0; pointer-events: none; opacity: 0.45;
     }
-
     .shell { position: relative; z-index: 1; }
     .wrap { width: min(1220px, calc(100% - 40px)); margin: 0 auto; }
 
-    /* Sticky Navbar */
     header {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(8, 9, 13, 0.72);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(8, 9, 13, 0.78);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      height: 68px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
     .brand {
       display: inline-flex; align-items: center; gap: 10px;
       font-family: var(--display); font-weight: 700; font-size: 16px; letter-spacing: -0.02em;
     }
     .brand-dot {
-      width: 10px; height: 10px; border-radius: 3px;
-      background: var(--orange);
+      width: 10px; height: 10px; border-radius: 3px; background: var(--orange);
       box-shadow: 0 0 18px rgba(255, 90, 31, 0.8);
       animation: pulseBrand 2.4s ease-in-out infinite;
     }
-    @keyframes pulseBrand {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.2); }
-    }
+    @keyframes pulseBrand { 0%,100% { transform: scale(1); } 50% { transform: scale(1.2); } }
     nav { display: flex; align-items: center; gap: 22px; }
     nav a, nav button {
       background: none; border: none; padding: 6px 2px;
-      font-size: 13.5px; font-weight: 500; color: var(--muted);
-      cursor: pointer; transition: color 0.16s ease;
+      font-size: 13.5px; font-weight: 500; color: var(--muted); cursor: pointer;
+      transition: color 0.16s ease;
     }
     nav a:hover, nav button:hover { color: var(--text); }
     .nav-gh {
-      padding: 8px 14px; border-radius: 999px;
-      border: 1px solid var(--border-hi);
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border-hi);
       color: var(--text); font-family: var(--mono); font-size: 12px;
     }
 
     /* Hero */
     .hero {
-      padding: 66px 0 60px;
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 44px;
-      align-items: center;
+      padding: 64px 0 54px;
+      display: grid; grid-template-columns: 1fr 1.05fr;
+      gap: 44px; align-items: center;
     }
     .live-pill {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 6px 14px; border-radius: 999px;
-      border: 1px solid rgba(16, 185, 129, 0.32);
-      background: rgba(16, 185, 129, 0.1);
-      color: #6ee7b7;
+      border: 1px solid rgba(255, 90, 31, 0.35);
+      background: rgba(255, 90, 31, 0.1); color: #ffb496;
       font-family: var(--mono); font-size: 11px; font-weight: 500;
       margin-bottom: 20px;
     }
     .ping {
-      width: 7px; height: 7px; border-radius: 999px; background: var(--mint);
-      position: relative;
+      width: 7px; height: 7px; border-radius: 999px; background: var(--orange); position: relative;
     }
     .ping::after {
       content: ""; position: absolute; inset: -4px; border-radius: 999px;
-      border: 1.5px solid var(--mint);
-      animation: pingOut 1.8s ease-out infinite;
+      border: 1.5px solid var(--orange); animation: pingOut 1.8s ease-out infinite;
     }
-    @keyframes pingOut {
-      0% { transform: scale(0.7); opacity: 0.9; }
-      100% { transform: scale(1.9); opacity: 0; }
-    }
+    @keyframes pingOut { 0% { transform: scale(0.7); opacity: 0.9; } 100% { transform: scale(1.9); opacity: 0; } }
     h1 {
-      margin: 0 0 18px;
-      font-family: var(--display);
-      font-size: clamp(40px, 5.6vw, 68px);
-      line-height: 1.02;
-      letter-spacing: -0.035em;
+      margin: 0 0 18px; font-family: var(--display);
+      font-size: clamp(38px, 5.2vw, 66px); line-height: 1.03; letter-spacing: -0.035em;
     }
-    .highlight {
-      color: var(--orange);
-    }
+    .highlight { color: var(--orange); }
     .hero-p {
-      margin: 0 0 28px;
-      font-size: 16.5px; line-height: 1.62; color: var(--muted); max-width: 530px;
+      margin: 0 0 28px; font-size: 16.5px; line-height: 1.62; color: var(--muted); max-width: 500px;
     }
     .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 9px;
       padding: 13px 22px; border-radius: 12px; min-height: 46px;
-      font-size: 14px; font-weight: 600; cursor: pointer;
-      border: 1px solid transparent;
+      font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid transparent;
       transition: transform 0.18s var(--ease), box-shadow 0.2s ease, border-color 0.2s ease;
     }
     .btn:hover { transform: translateY(-2px); }
@@ -158,72 +124,48 @@
       box-shadow: 0 12px 32px rgba(255, 90, 31, 0.28);
     }
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.04);
-      border-color: var(--border-hi);
-      color: var(--text);
+      background: rgba(255, 255, 255, 0.04); border-color: var(--border-hi); color: var(--text);
     }
 
-    /* Live Hero Demo Showcase Carousel */
+    /* Bespoke Hero Studio Stage */
     .stage-card {
-      position: relative;
-      border-radius: 24px;
-      background: var(--card);
-      border: 1px solid var(--border-hi);
-      padding: 14px;
-      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
+      border-radius: 24px; background: var(--bg-2); border: 1px solid var(--border-hi);
+      padding: 12px; box-shadow: 0 32px 84px rgba(0, 0, 0, 0.62);
     }
     .stage-screen {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #0b0d14;
-      border: 1px solid var(--border);
+      position: relative; aspect-ratio: 16 / 9; border-radius: 14px;
+      overflow: hidden; background: #0b0d14;
     }
     .stage-slide {
-      position: absolute; inset: 0;
-      opacity: 0; transform: scale(1.03);
-      transition: opacity 0.6s var(--ease), transform 0.7s var(--ease);
-      pointer-events: none;
+      position: absolute; inset: 0; opacity: 0; transform: scale(1.04);
+      transition: opacity 0.7s var(--ease), transform 0.9s var(--ease); pointer-events: none;
     }
     .stage-slide.active { opacity: 1; transform: scale(1); pointer-events: auto; }
-    .stage-slide img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-    }
-    .stage-badge {
-      position: absolute; top: 12px; left: 12px;
-      padding: 5px 10px; border-radius: 999px;
-      background: rgba(8, 9, 13, 0.78);
-      backdrop-filter: blur(8px);
+    .stage-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .stage-cap {
+      position: absolute; left: 14px; bottom: 12px;
+      padding: 5px 12px; border-radius: 999px;
+      background: rgba(8, 9, 13, 0.74); backdrop-filter: blur(8px);
       border: 1px solid var(--border-hi);
-      font-family: var(--mono); font-size: 10.5px; color: #fff;
+      font-family: var(--mono); font-size: 11px; color: #fff;
     }
     .stage-bar {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 6px 4px; gap: 10px;
+      padding: 12px 6px 4px; gap: 10px; flex-wrap: wrap;
     }
-    .stage-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .stage-tabs { display: flex; gap: 6px; }
     .stage-tab {
-      padding: 6px 12px; border-radius: 8px;
-      border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
       background: transparent; color: var(--muted);
-      font-family: var(--mono); font-size: 11px; cursor: pointer;
-      transition: all 0.16s ease;
+      font-family: var(--mono); font-size: 11px; cursor: pointer; transition: all 0.16s ease;
     }
-    .stage-tab.active {
-      background: var(--text); color: #090b10; border-color: var(--text); font-weight: 600;
-    }
-    .stage-link {
-      font-family: var(--mono); font-size: 11.5px; color: var(--orange); font-weight: 500;
-    }
+    .stage-tab.active { background: var(--text); color: #090b10; border-color: var(--text); font-weight: 600; }
+    .stage-link { font-family: var(--mono); font-size: 11.5px; color: var(--orange); font-weight: 500; }
 
-    /* Animated Marquee Ribbon */
+    /* Marquee */
     .marquee {
-      margin: 18px 0 64px;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 0;
-      overflow: hidden;
+      margin: 18px 0 60px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 14px 0; overflow: hidden;
       mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
     }
     .marquee-track {
@@ -231,162 +173,102 @@
       animation: scrollMarquee 26s linear infinite;
       font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--muted);
     }
-    .marquee-track span { display: inline-flex; align-items: center; gap: 10px; }
-    .marquee-track b { color: var(--orange); font-weight: 500; }
-    @keyframes scrollMarquee {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
+    .marquee-track b { color: var(--orange); font-weight: 500; margin-right: 8px; }
+    @keyframes scrollMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-    /* Section Header */
     .sec-head {
       display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between;
-      gap: 18px; margin-bottom: 28px;
+      gap: 18px; margin-bottom: 26px;
     }
     .sec-eyebrow {
       font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em;
       color: var(--orange); margin-bottom: 8px;
     }
     h2 {
-      margin: 0; font-family: var(--display);
-      font-size: clamp(28px, 3.6vw, 42px); letter-spacing: -0.025em;
+      margin: 0; font-family: var(--display); font-size: clamp(28px, 3.6vw, 42px); letter-spacing: -0.025em;
     }
     .filters { display: flex; flex-wrap: wrap; gap: 8px; }
     .f-btn {
-      padding: 8px 14px; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--card);
-      font-family: var(--mono); font-size: 11.5px; color: var(--muted);
-      cursor: pointer; transition: all 0.18s ease;
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card); font-family: var(--mono); font-size: 11.5px;
+      color: var(--muted); cursor: pointer; transition: all 0.18s ease;
     }
-    .f-btn:hover { color: var(--text); border-color: var(--border-hi); }
     .f-btn.active { background: var(--orange); color: #fff; border-color: var(--orange); }
 
-    /* Visual Showcase Grid */
+    /* Showcase Grid */
     .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 20px;
-      margin-bottom: 64px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px; margin-bottom: 64px;
     }
     .card {
-      border-radius: var(--radius);
-      background: var(--card);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      display: flex; flex-direction: column;
+      border-radius: var(--radius); background: var(--card); border: 1px solid var(--border);
+      overflow: hidden; display: flex; flex-direction: column;
       transition: transform 0.28s var(--ease), border-color 0.25s ease, box-shadow 0.28s ease;
     }
     .card:hover {
-      transform: translateY(-5px);
-      border-color: var(--border-hi);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      transform: translateY(-5px); border-color: var(--border-hi);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
     }
     .card.hidden { display: none; }
     .media {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      background: #0d1018;
-      overflow: hidden;
-      border-bottom: 1px solid var(--border);
-      cursor: pointer;
+      position: relative; aspect-ratio: 16 / 9; background: #0b0d14;
+      overflow: hidden; border-bottom: 1px solid var(--border); cursor: pointer;
     }
     .media img {
       width: 100%; height: 100%; object-fit: cover; display: block;
-      transition: transform 0.55s var(--ease);
+      transition: transform 0.6s var(--ease);
     }
-    .card:hover .media img { transform: scale(1.05); }
-    .media-gif-tag {
-      position: absolute; top: 12px; right: 12px;
-      padding: 4px 9px; border-radius: 999px;
-      background: rgba(255, 90, 31, 0.92); color: #fff;
-      font-family: var(--mono); font-size: 10px; font-weight: 600;
-      letter-spacing: 0.08em;
-    }
-    .card-body {
-      padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1;
-    }
+    .card:hover .media img { transform: scale(1.06); }
+    .card-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
     .card-top {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      display: flex; align-items: center; justify-content: space-between;
       font-family: var(--mono); font-size: 11px; color: var(--subtle);
     }
     .star-badge { color: #fbbf24; font-weight: 500; }
-    .card h3 {
-      margin: 0; font-family: var(--display); font-size: 22px; letter-spacing: -0.02em;
-    }
-    .card p {
-      margin: 0; font-size: 14px; line-height: 1.56; color: var(--muted); flex: 1;
-    }
+    .card h3 { margin: 0; font-family: var(--display); font-size: 22px; letter-spacing: -0.02em; }
+    .card p { margin: 0; font-size: 14px; line-height: 1.56; color: var(--muted); flex: 1; }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 2px; }
     .tag {
-      font-family: var(--mono); font-size: 10.5px;
-      padding: 4px 9px; border-radius: 6px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      color: #cbd5e1;
+      font-family: var(--mono); font-size: 10.5px; padding: 4px 9px; border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: #cbd5e1;
     }
     .card-foot {
       display: flex; align-items: center; justify-content: space-between;
       padding-top: 12px; margin-top: 4px; border-top: 1px solid var(--border);
     }
-    .card-btn {
-      background: none; border: none; padding: 4px 0;
-      font-size: 13px; font-weight: 600; color: var(--text); cursor: pointer;
-    }
+    .card-btn { background: none; border: none; padding: 4px 0; font-size: 13px; font-weight: 600; cursor: pointer; }
     .card-btn:hover { color: var(--orange); }
-    .repo-link {
-      font-family: var(--mono); font-size: 12px; color: var(--orange); font-weight: 500;
-    }
+    .repo-link { font-family: var(--mono); font-size: 12px; color: var(--orange); font-weight: 500; }
 
-    /* Animated SVG Fallback Visuals for Cathode & Job_Spy */
-    .svg-stage {
-      width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
-      background: #0d111a;
-    }
-    @keyframes scanY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(62px); } }
+    /* Animated studio-lit vector illustrations (matching #0B0D14 + #FF5A1F + #3B82F6 + #10B981) */
+    @keyframes scanY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(72px); } }
     @keyframes dashMove { to { stroke-dashoffset: -36; } }
+    @keyframes barBreath { 0%, 100% { opacity: 0.72; } 50% { opacity: 1; } }
+    @keyframes floatSoft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
     .scan-y { animation: scanY 3s ease-in-out infinite; }
     .dash-move { animation: dashMove 1.4s linear infinite; }
+    .bar-breath { animation: barBreath 2.6s ease-in-out infinite; }
+    .float-soft { animation: floatSoft 4s ease-in-out infinite; }
 
-    /* Watch Faces Mini Strip inside D_Wear gallery */
-    .faces-strip {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-      margin-top: 14px;
-    }
-    .faces-strip img {
-      width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px;
-      border: 1px solid var(--border);
-    }
-
-    /* Buy Me a Coffee Split Panel */
+    /* Support */
     .support {
-      border-radius: 26px;
-      background: var(--bg-2);
-      border: 1px solid var(--border-hi);
-      padding: 44px;
-      display: grid; grid-template-columns: 1.2fr 0.8fr;
-      gap: 44px; align-items: center;
-      margin-bottom: 56px;
+      border-radius: 26px; background: var(--bg-2); border: 1px solid var(--border-hi);
+      padding: 44px; display: grid; grid-template-columns: 1.2fr 0.8fr;
+      gap: 44px; align-items: center; margin-bottom: 56px;
     }
     .coffee-svg path.steam { animation: steamUp 2.2s ease-in-out infinite; }
     .coffee-svg path.steam2 { animation: steamUp 2.2s ease-in-out 0.6s infinite; }
-    @keyframes steamUp {
-      0% { transform: translateY(3px); opacity: 0; }
-      50% { opacity: 1; }
-      100% { transform: translateY(-7px); opacity: 0; }
-    }
+    @keyframes steamUp { 0% { transform: translateY(3px); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateY(-7px); opacity: 0; } }
     .amt-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 14px; }
     .amt {
-      padding: 10px 18px; border-radius: 12px;
-      border: 1px solid var(--border); background: var(--bg);
-      font-family: var(--mono); font-size: 13px; font-weight: 500;
-      cursor: pointer; transition: all 0.16s ease;
+      padding: 10px 18px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--bg); font-family: var(--mono); font-size: 13px; cursor: pointer;
     }
     .amt.active { background: var(--orange); border-color: var(--orange); color: #fff; }
     .inp-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
     input, textarea {
-      background: var(--bg); border: 1px solid var(--border);
-      border-radius: 10px; padding: 11px 14px; color: var(--text);
-      font-family: var(--sans); font-size: 13.5px; outline: none;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 11px 14px; color: var(--text); font-family: var(--sans); font-size: 13.5px; outline: none;
     }
     input:focus, textarea:focus { border-color: var(--orange); }
     .upi-box {
@@ -397,29 +279,25 @@
     }
     .upi-box code { font-family: var(--mono); font-size: 13.5px; }
     .copy-mini {
-      padding: 6px 12px; border-radius: 8px;
-      border: 1px solid rgba(255, 90, 31, 0.45);
+      padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(255, 90, 31, 0.45);
       background: rgba(255, 90, 31, 0.12); color: #ffb496;
       font-family: var(--mono); font-size: 11px; cursor: pointer;
     }
     .qr-card {
-      background: #fff; color: #0b0d14;
-      border-radius: 20px; padding: 24px; text-align: center;
-      max-width: 270px; margin: 0 auto;
+      background: #fff; color: #0b0d14; border-radius: 20px; padding: 24px;
+      text-align: center; max-width: 270px; margin: 0 auto;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
     .qr-card img { width: 204px; height: 204px; display: block; margin: 0 auto 12px; border-radius: 8px; }
     .qr-label { font-family: var(--mono); font-size: 11.5px; font-weight: 600; }
     .qr-sub { font-size: 12px; color: #525866; margin-top: 3px; }
 
-    /* More Repos Strip */
     .more-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 14px; margin-bottom: 72px;
     }
     .mini-card {
-      padding: 16px; border-radius: 14px;
-      background: var(--card); border: 1px solid var(--border);
+      padding: 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--border);
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
     .mini-card:hover { border-color: var(--orange); transform: translateY(-2px); }
@@ -433,22 +311,17 @@
     }
     footer a { color: var(--text); }
 
-    /* Floating Chat Bubble */
     .fab {
       position: fixed; right: 22px; bottom: 22px; z-index: 60;
       display: inline-flex; align-items: center; gap: 9px;
-      padding: 13px 20px; border-radius: 999px;
-      background: var(--orange); color: #fff; border: none;
-      font-size: 14px; font-weight: 600; cursor: pointer;
+      padding: 13px 20px; border-radius: 999px; background: var(--orange);
+      color: #fff; border: none; font-size: 14px; font-weight: 600; cursor: pointer;
       box-shadow: 0 14px 36px rgba(255, 90, 31, 0.42);
-      transition: transform 0.18s var(--ease);
     }
-    .fab:hover { transform: translateY(-2px) scale(1.02); }
     .chat {
       position: fixed; right: 22px; bottom: 82px; z-index: 70;
-      width: min(370px, calc(100vw - 28px));
-      background: #12151f; border: 1px solid var(--border-hi);
-      border-radius: 18px; padding: 18px;
+      width: min(370px, calc(100vw - 28px)); background: #12151f;
+      border: 1px solid var(--border-hi); border-radius: 18px; padding: 18px;
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
       display: none; flex-direction: column; gap: 10px;
     }
@@ -462,47 +335,38 @@
     .chat textarea { min-height: 82px; resize: vertical; }
     .topics { display: flex; flex-wrap: wrap; gap: 6px; }
     .topic {
-      padding: 5px 10px; border-radius: 8px;
-      border: 1px solid var(--border); background: var(--bg);
-      font-family: var(--mono); font-size: 10.5px; color: var(--muted); cursor: pointer;
+      padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg); font-family: var(--mono); font-size: 10.5px; color: var(--muted); cursor: pointer;
     }
     .topic.active { background: rgba(255, 90, 31, 0.18); border-color: var(--orange); color: #ffb496; }
 
-    /* Lightbox Modal */
     .modal-bg {
-      position: fixed; inset: 0; z-index: 100;
-      background: rgba(5, 6, 10, 0.84); backdrop-filter: blur(8px);
-      display: none; align-items: center; justify-content: center; padding: 20px;
+      position: fixed; inset: 0; z-index: 100; background: rgba(5, 6, 10, 0.84);
+      backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 20px;
     }
     .modal-bg.open { display: flex; }
     .modal {
-      width: min(760px, 100%); max-height: 90vh; overflow-y: auto;
-      background: #12151f; border: 1px solid var(--border-hi);
-      border-radius: 22px; padding: 24px;
+      width: min(780px, 100%); max-height: 90vh; overflow-y: auto;
+      background: #10131c; border: 1px solid var(--border-hi); border-radius: 22px; padding: 24px;
     }
     .modal-media {
       width: 100%; border-radius: 14px; overflow: hidden;
-      border: 1px solid var(--border); margin: 14px 0;
-      background: #080a10;
+      border: 1px solid var(--border); margin: 14px 0; background: #0b0d14;
     }
-    .modal-media img { width: 100%; display: block; max-height: 440px; object-fit: contain; }
+    .modal-media img { width: 100%; display: block; }
     .toast {
       position: fixed; left: 22px; bottom: 22px; z-index: 120;
       background: #fff; color: #0b0d14; padding: 10px 16px; border-radius: 10px;
       font-family: var(--mono); font-size: 12px; font-weight: 500;
-      opacity: 0; transform: translateY(10px); pointer-events: none;
-      transition: all 0.2s var(--ease);
+      opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.2s var(--ease);
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 920px) {
-      .hero { grid-template-columns: 1fr; padding: 42px 0 36px; gap: 30px; }
+      .hero { grid-template-columns: 1fr; padding: 42px 0 36px; gap: 28px; }
       .support { grid-template-columns: 1fr; padding: 28px 22px; gap: 28px; }
       .grid { grid-template-columns: 1fr; }
       nav a:not(.nav-gh), nav button { display: none; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
@@ -523,31 +387,31 @@
     </header>
 
     <main class="wrap">
-      <!-- Hero with Live Rotating Demo GIF Stage -->
+      <!-- Hero with Bespoke Studio Renders Carousel -->
       <section class="hero">
         <div>
-          <div class="live-pill"><span class="ping"></span><span>LIVE DEMOS · REAL OPEN-SOURCE APPS</span></div>
+          <div class="live-pill"><span class="ping"></span><span>OPEN SOURCE · AD-FREE · LOCAL-FIRST</span></div>
           <h1>Building apps people <span class="highlight">actually watch, wear &amp; use.</span></h1>
-          <p class="hero-p">From living-room Android TV players and reverse-engineered smartwatch studios to 680 animated 3D exercises and $0/mo automation bots — every demo below is real footage from my repos.</p>
+          <p class="hero-p">From living-room Android TV players and reverse-engineered smartwatch studios to 680 3D exercises and zero-cost automation bots — crafted with zero clutter and zero tracking.</p>
           <div class="btn-row">
-            <a class="btn btn-orange" href="#showcase">Explore Live Demos ↓</a>
+            <a class="btn btn-orange" href="#showcase">Explore Projects ↓</a>
             <a class="btn btn-ghost" href="#support">☕ Buy Me a Coffee</a>
           </div>
         </div>
 
         <div class="stage-card">
-          <div class="stage-screen" id="hero-stage">
-            <div class="stage-slide active" data-slide="0">
-              <img src="https://raw.githubusercontent.com/nandakumarjobs9090-png/Alagu_TV/main/docs/screenshots/alagu-tv-demo.gif" alt="Alagu TV live demo GIF" />
-              <span class="stage-badge">GIF · ALAGU TV</span>
+          <div class="stage-screen">
+            <div class="stage-slide active">
+              <img src="assets/alagu-tv.jpg" alt="Alagu TV bespoke studio render" />
+              <span class="stage-cap">01 · ALAGU TV</span>
             </div>
-            <div class="stage-slide" data-slide="1">
-              <img src="https://raw.githubusercontent.com/nandakumarjobs9090-png/D_Wear/main/docs/watch-faces.gif" alt="D_Wear watch faces live demo GIF" />
-              <span class="stage-badge">GIF · D_WEAR</span>
+            <div class="stage-slide">
+              <img src="assets/d-wear.jpg" alt="D_Wear bespoke smartwatch studio render" />
+              <span class="stage-cap">02 · D_WEAR</span>
             </div>
-            <div class="stage-slide" data-slide="2">
-              <img src="https://raw.githubusercontent.com/nandakumarjobs9090-png/talktofit-3d-exercises/main/docs/images/demo.gif" alt="TalkToFit 3D live demo GIF" />
-              <span class="stage-badge">GIF · TALKTOFIT 3D</span>
+            <div class="stage-slide">
+              <img src="assets/talktofit-3d.jpg" alt="TalkToFit 3D bespoke athlete sculpture render" />
+              <span class="stage-cap">03 · TALKTOFIT 3D</span>
             </div>
           </div>
           <div class="stage-bar">
@@ -561,7 +425,6 @@
         </div>
       </section>
 
-      <!-- Animated Marquee -->
       <div class="marquee" aria-hidden="true">
         <div class="marquee-track">
           <span><b>01</b> ALAGU TV · ANDROID TV</span>
@@ -579,12 +442,12 @@
         </div>
       </div>
 
-      <!-- Main Visual Bento Showcase -->
+      <!-- Bespoke Showcase Grid -->
       <section id="showcase">
         <div class="sec-head">
           <div>
-            <div class="sec-eyebrow">SHOWCASE</div>
-            <h2>Real GIFs, Screenshots &amp; Live Builds</h2>
+            <div class="sec-eyebrow">FLAGSHIP WORK</div>
+            <h2>Designed &amp; Built End-to-End</h2>
           </div>
           <div class="filters">
             <button class="f-btn active" type="button" data-filter="all">All (6)</button>
@@ -595,11 +458,10 @@
         </div>
 
         <div class="grid" id="grid">
-          <!-- Alagu TV -->
+          <!-- 01 Alagu TV (Bespoke 3D Render) -->
           <article class="card" data-cat="android">
             <div class="media" onclick="openProject('Alagu_TV')">
-              <img loading="lazy" src="https://raw.githubusercontent.com/nandakumarjobs9090-png/Alagu_TV/main/docs/screenshots/alagu-tv-demo.gif" alt="Alagu TV animated demo" />
-              <span class="media-gif-tag">LIVE GIF</span>
+              <img src="assets/alagu-tv.jpg" alt="Alagu TV studio render" />
             </div>
             <div class="card-body">
               <div class="card-top"><span>KOTLIN · ANDROID TV</span><span class="star-badge">★ <span data-stars="Alagu_TV">4</span></span></div>
@@ -607,35 +469,33 @@
               <p>Calm, family-friendly M3U IPTV player with profiles, kids lock, gesture controls, custom playlists &amp; in-app updates.</p>
               <div class="tags"><span class="tag">Media3</span><span class="tag">ExoPlayer</span><span class="tag">Profiles</span></div>
               <div class="card-foot">
-                <button class="card-btn" type="button" onclick="openProject('Alagu_TV')">Gallery &amp; Details →</button>
+                <button class="card-btn" type="button" onclick="openProject('Alagu_TV')">Inspect →</button>
                 <a class="repo-link" href="https://github.com/nandakumarjobs9090-png/Alagu_TV" target="_blank" rel="noopener">Repo ↗</a>
               </div>
             </div>
           </article>
 
-          <!-- D_Wear -->
+          <!-- 02 D_Wear (Bespoke 3D Render) -->
           <article class="card" data-cat="wearables android">
             <div class="media" onclick="openProject('D_Wear')">
-              <img loading="lazy" src="https://raw.githubusercontent.com/nandakumarjobs9090-png/D_Wear/main/docs/watch-faces.gif" alt="D_Wear custom watch faces GIF" />
-              <span class="media-gif-tag">LIVE GIF</span>
+              <img src="assets/d-wear.jpg" alt="D_Wear smartwatch studio render" />
             </div>
             <div class="card-body">
-              <div class="card-top"><span>KOTLIN · BLE WEARABLE</span><span data-stars-wrap="D_Wear">100% Local</span></div>
+              <div class="card-top"><span>KOTLIN · BLE WEARABLE</span><span>100% LOCAL</span></div>
               <h3>D_Wear</h3>
               <p>Reverse-engineered Android companion for DIZO Watch R Talk Go — watch face studio &amp; live map nav without GPS.</p>
               <div class="tags"><span class="tag">BLE</span><span class="tag">OSRM Maps</span><span class="tag">Watch Faces</span></div>
               <div class="card-foot">
-                <button class="card-btn" type="button" onclick="openProject('D_Wear')">See Watch Faces →</button>
+                <button class="card-btn" type="button" onclick="openProject('D_Wear')">Inspect →</button>
                 <a class="repo-link" href="https://github.com/nandakumarjobs9090-png/D_Wear" target="_blank" rel="noopener">Repo ↗</a>
               </div>
             </div>
           </article>
 
-          <!-- TalkToFit 3D -->
+          <!-- 03 TalkToFit 3D (Bespoke 3D Render) -->
           <article class="card" data-cat="python">
             <div class="media" onclick="openProject('talktofit-3d-exercises')">
-              <img loading="lazy" src="https://raw.githubusercontent.com/nandakumarjobs9090-png/talktofit-3d-exercises/main/docs/images/demo.gif" alt="TalkToFit 3D animated exercise GIF" />
-              <span class="media-gif-tag">LIVE GIF</span>
+              <img src="assets/talktofit-3d.jpg" alt="TalkToFit 3D studio sculpture render" />
             </div>
             <div class="card-body">
               <div class="card-top"><span>PYTHON · 3D LIBRARY</span><span>680 MOVES</span></div>
@@ -643,49 +503,53 @@
               <p>680 animated 3D exercises on male and female models with interactive players for Web, iPhone &amp; Android.</p>
               <div class="tags"><span class="tag">3D Rigs</span><span class="tag">iOS / Android</span><span class="tag">Web</span></div>
               <div class="card-foot">
-                <button class="card-btn" type="button" onclick="openProject('talktofit-3d-exercises')">Overview →</button>
+                <button class="card-btn" type="button" onclick="openProject('talktofit-3d-exercises')">Inspect →</button>
                 <a class="repo-link" href="https://github.com/nandakumarjobs9090-png/talktofit-3d-exercises" target="_blank" rel="noopener">Repo ↗</a>
               </div>
             </div>
           </article>
 
-          <!-- IN N OUT Expense Tracker -->
-          <article class="card" data-cat="android">
-            <div class="media" onclick="openProject('Expense-tracker')">
-              <img loading="lazy" src="https://raw.githubusercontent.com/nandakumarjobs9090-png/Expense-tracker/main/docs/screenshots/home.png" alt="IN N OUT expense tracker app screenshot" />
-            </div>
-            <div class="card-body">
-              <div class="card-top"><span>KOTLIN · OFFLINE FINANCE</span><span>1 FORK</span></div>
-              <h3>IN N OUT</h3>
-              <p>Private, offline-first expense tracker with receipt scanning, shake quick-add, budgets, analytics &amp; PDF exports.</p>
-              <div class="tags"><span class="tag">Receipt Scan</span><span class="tag">Analytics</span><span class="tag">PDF Reports</span></div>
-              <div class="card-foot">
-                <button class="card-btn" type="button" onclick="openProject('Expense-tracker')">Screenshots →</button>
-                <a class="repo-link" href="https://github.com/nandakumarjobs9090-png/Expense-tracker" target="_blank" rel="noopener">Repo ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Cathode 2.0 (animated ADB graphic) -->
+          <!-- 04 Cathode 2.0 (Studio-lit animated artwork) -->
           <article class="card" data-cat="android">
             <div class="media" onclick="openProject('Cathode')">
-              <div class="svg-stage">
-                <svg viewBox="0 0 400 250" class="w-full h-full">
-                  <rect width="400" height="250" fill="#0d111a"/>
-                  <rect x="46" y="54" width="84" height="142" rx="16" fill="#171d2c" stroke="#334155" stroke-width="2"/>
-                  <circle cx="88" cy="112" r="22" fill="#1e293b" stroke="#ff5a1f" stroke-width="2"/>
-                  <circle cx="88" cy="112" r="7" fill="#ff5a1f"/>
-                  <rect x="66" y="152" width="44" height="10" rx="5" fill="#334155"/>
-                  <path class="dash-move" d="M138 125 L234 125" stroke="#ff5a1f" stroke-width="2.5" stroke-dasharray="6 6"/>
-                  <circle cx="186" cy="125" r="5" fill="#ff5a1f"/>
-                  <rect x="242" y="64" width="114" height="92" rx="10" fill="#171d2c" stroke="#3b82f6" stroke-width="2"/>
-                  <rect x="258" y="82" width="82" height="16" rx="4" fill="rgba(59,130,246,0.3)"/>
-                  <rect x="258" y="106" width="52" height="10" rx="3" fill="#334155"/>
-                  <rect x="258" y="122" width="68" height="10" rx="3" fill="#1e293b"/>
-                  <line x1="274" y1="168" x2="324" y2="168" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
-                  <text x="48" y="224" fill="#94a3b8" font-family="monospace" font-size="12">WI-FI ADB · NO ROOT · CAST · DEBLOAT</text>
-                </svg>
-              </div>
+              <svg viewBox="0 0 640 360" width="100%" height="100%" style="display:block;background:#0b0d14;">
+                <defs>
+                  <radialGradient id="cGlowO" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#ff5a1f" stop-opacity="0.32"/>
+                    <stop offset="100%" stop-color="#ff5a1f" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="cGlowB" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.28"/>
+                    <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#272d3d"/>
+                    <stop offset="100%" stop-color="#11141d"/>
+                  </linearGradient>
+                </defs>
+                <ellipse cx="185" cy="180" rx="130" ry="130" fill="url(#cGlowO)"/>
+                <ellipse cx="455" cy="180" rx="150" ry="120" fill="url(#cGlowB)"/>
+                <!-- Phone -->
+                <g class="float-soft">
+                  <rect x="116" y="74" width="108" height="206" rx="22" fill="url(#metal)" stroke="#3f475c" stroke-width="1.5"/>
+                  <rect x="125" y="83" width="90" height="188" rx="15" fill="#0d1018"/>
+                  <circle cx="170" cy="156" r="28" fill="#141824" stroke="#ff5a1f" stroke-width="1.8"/>
+                  <circle cx="170" cy="156" r="8" fill="#ff5a1f"/>
+                  <rect x="148" y="206" width="44" height="6" rx="3" fill="#2c3345"/>
+                  <rect x="155" y="220" width="30" height="6" rx="3" fill="#232938"/>
+                </g>
+                <!-- Wireless signal arcs -->
+                <path class="dash-move" d="M236 177 C275 135, 315 135, 354 177" fill="none" stroke="#ff5a1f" stroke-width="2.2" stroke-dasharray="6 6"/>
+                <path class="dash-move" d="M236 177 C275 219, 315 219, 354 177" fill="none" stroke="#3b82f6" stroke-width="1.8" stroke-dasharray="5 7"/>
+                <circle cx="295" cy="177" r="4.5" fill="#ff5a1f"/>
+                <!-- Smart TV -->
+                <rect x="366" y="96" width="174" height="122" rx="12" fill="url(#metal)" stroke="#475569" stroke-width="1.8"/>
+                <rect x="374" y="104" width="158" height="106" rx="7" fill="#0c111d"/>
+                <rect x="390" y="122" width="126" height="22" rx="5" fill="#3b82f6" fill-opacity="0.28"/>
+                <rect x="390" y="154" width="84" height="12" rx="4" fill="#1f2738"/>
+                <rect x="390" y="174" width="108" height="12" rx="4" fill="#192030"/>
+                <line x1="422" y1="234" x2="484" y2="234" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+              </svg>
             </div>
             <div class="card-body">
               <div class="card-top"><span>KOTLIN · ADB CONTROL</span><span>NO ROOT</span></div>
@@ -693,30 +557,82 @@
               <p>Fast Wi-Fi control for Google TV, Android TV &amp; Fire TV — debloat, remote, cast, sideload &amp; launcher swap.</p>
               <div class="tags"><span class="tag">Jetpack Compose</span><span class="tag">ADB</span><span class="tag">Cast</span></div>
               <div class="card-foot">
-                <button class="card-btn" type="button" onclick="openProject('Cathode')">Overview →</button>
+                <button class="card-btn" type="button" onclick="openProject('Cathode')">Inspect →</button>
                 <a class="repo-link" href="https://github.com/nandakumarjobs9090-png/Cathode" target="_blank" rel="noopener">Repo ↗</a>
               </div>
             </div>
           </article>
 
-          <!-- Job_Spy (animated scanner graphic) -->
+          <!-- 05 IN N OUT (Studio-lit monolith bar artwork) -->
+          <article class="card" data-cat="android">
+            <div class="media" onclick="openProject('Expense-tracker')">
+              <svg viewBox="0 0 640 360" width="100%" height="100%" style="display:block;background:#0b0d14;">
+                <defs>
+                  <radialGradient id="eGlow" cx="56%" cy="52%" r="48%">
+                    <stop offset="0%" stop-color="#10b981" stop-opacity="0.22"/>
+                    <stop offset="55%" stop-color="#ff5a1f" stop-opacity="0.1"/>
+                    <stop offset="100%" stop-color="#0b0d14" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="glassCard" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.09"/>
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0.02"/>
+                  </linearGradient>
+                </defs>
+                <rect width="640" height="360" fill="url(#eGlow)"/>
+                <!-- Layered frosted glass ledger cards -->
+                <rect x="94" y="106" width="186" height="118" rx="14" fill="url(#glassCard)" stroke="rgba(255,255,255,0.14)" stroke-width="1.2"/>
+                <rect x="116" y="132" width="76" height="8" rx="4" fill="#ff5a1f" fill-opacity="0.7"/>
+                <rect x="116" y="152" width="136" height="7" rx="3.5" fill="rgba(255,255,255,0.14)"/>
+                <rect x="116" y="170" width="104" height="7" rx="3.5" fill="rgba(255,255,255,0.09)"/>
+                <circle cx="136" cy="252" r="24" fill="none" stroke="#ff5a1f" stroke-width="3.5" stroke-opacity="0.65"/>
+                <circle cx="136" cy="252" r="14" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+                <!-- Monolith bar columns -->
+                <g class="bar-breath">
+                  <rect x="330" y="196" width="34" height="86" rx="6" fill="#181d2a" stroke="#334155" stroke-width="1"/>
+                  <rect x="330" y="196" width="34" height="5" rx="2.5" fill="#ff5a1f"/>
+                  <rect x="380" y="150" width="34" height="132" rx="6" fill="#181d2a" stroke="#334155" stroke-width="1"/>
+                  <rect x="380" y="150" width="34" height="5" rx="2.5" fill="#3b82f6"/>
+                  <rect x="430" y="174" width="34" height="108" rx="6" fill="#181d2a" stroke="#334155" stroke-width="1"/>
+                  <rect x="430" y="174" width="34" height="5" rx="2.5" fill="#ff5a1f"/>
+                  <rect x="480" y="98" width="34" height="184" rx="6" fill="#181d2a" stroke="#334155" stroke-width="1"/>
+                  <rect x="480" y="98" width="34" height="5" rx="2.5" fill="#10b981"/>
+                </g>
+                <line x1="308" y1="282" x2="540" y2="282" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span>KOTLIN · OFFLINE FINANCE</span><span>1 FORK</span></div>
+              <h3>IN N OUT</h3>
+              <p>Private, offline-first expense tracker with receipt scanning, shake quick-add, budgets, analytics &amp; PDF exports.</p>
+              <div class="tags"><span class="tag">Receipt Scan</span><span class="tag">Analytics</span><span class="tag">PDF Reports</span></div>
+              <div class="card-foot">
+                <button class="card-btn" type="button" onclick="openProject('Expense-tracker')">Inspect →</button>
+                <a class="repo-link" href="https://github.com/nandakumarjobs9090-png/Expense-tracker" target="_blank" rel="noopener">Repo ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 06 Job_Spy (Studio-lit optical scan artwork) -->
           <article class="card" data-cat="python">
             <div class="media" onclick="openProject('Job_Spy')">
-              <div class="svg-stage">
-                <svg viewBox="0 0 400 250" class="w-full h-full">
-                  <rect width="400" height="250" fill="#0d111a"/>
-                  <rect x="64" y="42" width="272" height="150" rx="14" fill="#151b28" stroke="#334155" stroke-width="2"/>
-                  <circle cx="88" cy="64" r="5" fill="#ef4444"/>
-                  <circle cx="106" cy="64" r="5" fill="#f59e0b"/>
-                  <circle cx="124" cy="64" r="5" fill="#10b981"/>
-                  <rect x="86" y="88" width="150" height="11" rx="4" fill="rgba(16,185,129,0.5)"/>
-                  <rect x="86" y="110" width="212" height="11" rx="4" fill="#1e293b"/>
-                  <rect x="86" y="132" width="184" height="11" rx="4" fill="rgba(59,130,246,0.45)"/>
-                  <rect x="86" y="154" width="132" height="11" rx="4" fill="rgba(255,90,31,0.55)"/>
-                  <rect class="scan-y" x="76" y="84" width="248" height="3" fill="#10b981" opacity="0.9"/>
-                  <text x="64" y="224" fill="#94a3b8" font-family="monospace" font-size="12">GITHUB ACTIONS · TELEGRAM · $0/MO</text>
-                </svg>
-              </div>
+              <svg viewBox="0 0 640 360" width="100%" height="100%" style="display:block;background:#0b0d14;">
+                <defs>
+                  <radialGradient id="jGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#10b981" stop-opacity="0.24"/>
+                    <stop offset="100%" stop-color="#0b0d14" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <rect width="640" height="360" fill="url(#jGlow)"/>
+                <!-- Isometric stacked glass planes -->
+                <polygon points="320,86 492,152 320,218 148,152" fill="#171d2c" stroke="rgba(255,255,255,0.18)" stroke-width="1.4"/>
+                <polygon points="320,122 492,188 320,254 148,188" fill="#131826" stroke="rgba(59,130,246,0.35)" stroke-width="1.3"/>
+                <polygon points="320,158 492,224 320,290 148,224" fill="#101420" stroke="rgba(255,90,31,0.35)" stroke-width="1.3"/>
+                <!-- Horizontal emerald optical scan beam -->
+                <g class="scan-y">
+                  <line x1="126" y1="142" x2="514" y2="142" stroke="#10b981" stroke-width="2.5"/>
+                  <rect x="126" y="138" width="388" height="8" fill="#10b981" fill-opacity="0.18"/>
+                </g>
+              </svg>
             </div>
             <div class="card-body">
               <div class="card-top"><span>PYTHON · AUTOMATION</span><span>$0/MO</span></div>
@@ -724,7 +640,7 @@
               <p>Zero-cost Telegram + GitHub Actions job discovery and truth-preserving CV tailoring bot with PDF/DOCX builder.</p>
               <div class="tags"><span class="tag">GitHub Actions</span><span class="tag">Telegram Bot</span><span class="tag">CV PDF</span></div>
               <div class="card-foot">
-                <button class="card-btn" type="button" onclick="openProject('Job_Spy')">Overview →</button>
+                <button class="card-btn" type="button" onclick="openProject('Job_Spy')">Inspect →</button>
                 <a class="repo-link" href="https://github.com/nandakumarjobs9090-png/Job_Spy" target="_blank" rel="noopener">Repo ↗</a>
               </div>
             </div>
@@ -732,7 +648,7 @@
         </div>
       </section>
 
-      <!-- Support / Buy Me a Coffee -->
+      <!-- Buy Me a Coffee -->
       <section id="support" class="support">
         <div>
           <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
@@ -746,7 +662,7 @@
             <span class="sec-eyebrow" style="margin:0;">SUPPORT MY WORK</span>
           </div>
           <h2>Buy Me a Coffee</h2>
-          <p style="color:var(--muted);font-size:15px;margin:10px 0 0;max-width:480px;">Every project here is free and ad-free. Support future releases directly via UPI — zero middleman fees.</p>
+          <p style="color:var(--muted);font-size:15px;margin:10px 0 0;max-width:480px;">Every tool here is free and ad-free. Support future releases directly via UPI — zero middleman fees.</p>
 
           <div class="amt-row">
             <button class="amt" type="button" data-amt="50">₹50</button>
@@ -754,22 +670,18 @@
             <button class="amt" type="button" data-amt="250">₹250</button>
             <button class="amt" type="button" data-amt="500">₹500</button>
           </div>
-
           <div class="inp-row">
             <input id="custom-amt" type="number" min="1" placeholder="Custom ₹" style="width:128px;" />
             <input id="upi-note" type="text" placeholder="Optional note (e.g. Thanks for Alagu TV!)" style="flex:1;min-width:210px;" />
           </div>
-
           <div class="upi-box">
             <code>a.9774-1@wahdfcbank</code>
             <button class="copy-mini" type="button" onclick="copyUpi()">COPY</button>
           </div>
-
           <div>
             <a id="upi-link" class="btn btn-orange" href="upi://pay?pa=a.9774-1@wahdfcbank&pn=Nandakumar%20Alagu&am=100&cu=INR&tn=Buy%20me%20a%20coffee">Send ₹100 via UPI App ↗</a>
           </div>
         </div>
-
         <div class="qr-card">
           <img id="qr-img" alt="UPI QR code for a.9774-1@wahdfcbank" src="" />
           <div class="qr-label" id="qr-label">₹100 · SCAN TO PAY</div>
@@ -777,7 +689,6 @@
         </div>
       </section>
 
-      <!-- More Repos -->
       <section>
         <div class="sec-eyebrow" style="margin-bottom:12px;">MORE PUBLIC REPOS</div>
         <div class="more-grid">
@@ -803,7 +714,6 @@
     </footer>
   </div>
 
-  <!-- Floating Chat -->
   <button class="fab" type="button" onclick="toggleChat()"><span>Chat / Email</span></button>
   <div class="chat" id="chat" role="dialog" aria-label="Message Nandakumar">
     <div class="chat-head">
@@ -825,7 +735,6 @@
     </div>
   </div>
 
-  <!-- Project Detail Lightbox -->
   <div class="modal-bg" id="modal-bg" onclick="if(event.target===this)closeModal()">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
@@ -835,9 +744,8 @@
         </div>
         <button class="chat-x" type="button" onclick="closeModal()">×</button>
       </div>
-      <div class="modal-media"><img id="m-img" alt="" src="" /></div>
+      <div class="modal-media" id="m-media-wrap"><img id="m-img" alt="" src="" /></div>
       <p id="m-desc" style="color:var(--muted);font-size:14.5px;line-height:1.6;margin:0;"></p>
-      <div id="m-extra"></div>
       <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;">
         <a id="m-repo" class="btn btn-orange" target="_blank" rel="noopener">Open Repository ↗</a>
         <button id="m-clone" class="btn btn-ghost" type="button">Copy Clone URL</button>
@@ -864,18 +772,16 @@
       tTimer = setTimeout(() => el.classList.remove("show"), 2400);
     }
 
-    /* Hero GIF Carousel */
     function setSlide(i) {
       curSlide = i;
       document.querySelectorAll(".stage-slide").forEach((s, idx) => s.classList.toggle("active", idx === i));
       document.querySelectorAll(".stage-tab").forEach((t, idx) => t.classList.toggle("active", idx === i));
       document.getElementById("stage-repo-link").href = SLIDE_URLS[i];
       clearInterval(slideTimer);
-      slideTimer = setInterval(() => setSlide((curSlide + 1) % 3), 5500);
+      slideTimer = setInterval(() => setSlide((curSlide + 1) % 3), 5000);
     }
-    slideTimer = setInterval(() => setSlide((curSlide + 1) % 3), 5500);
+    slideTimer = setInterval(() => setSlide((curSlide + 1) % 3), 5000);
 
-    /* Filters */
     document.querySelectorAll(".f-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("active"));
@@ -887,66 +793,38 @@
       });
     });
 
-    /* Project Modal Data with REAL repo media */
     const DETAILS = {
       Alagu_TV: {
-        tag: "KOTLIN · ANDROID & ANDROID TV",
-        title: "Alagu TV",
-        img: "https://raw.githubusercontent.com/nandakumarjobs9090-png/Alagu_TV/main/docs/screenshots/tv-2-home.png",
+        tag: "KOTLIN · ANDROID & ANDROID TV", title: "Alagu TV",
+        img: "assets/alagu-tv.jpg",
         desc: "Calm, family-friendly M3U IPTV player for Android & Android TV featuring separate profiles, kids PIN lock, gesture playback controls, Media3/ExoPlayer, custom playlists, and in-app updates.",
-        extra: `<div class="faces-strip">
-          <img src="https://raw.githubusercontent.com/nandakumarjobs9090-png/Alagu_TV/main/docs/screenshots/tv-3-player.png" alt="Alagu TV player" />
-          <img src="https://raw.githubusercontent.com/nandakumarjobs9090-png/Alagu_TV/main/docs/screenshots/tv-4-kids.png" alt="Alagu TV kids profile" />
-          <img src="https://raw.githubusercontent.com/nandakumarjobs9090-png/Alagu_TV/main/docs/screenshots/phone-2-home.png" alt="Alagu TV phone home" />
-        </div>`,
         url: "https://github.com/nandakumarjobs9090-png/Alagu_TV"
       },
       D_Wear: {
-        tag: "KOTLIN · BLE SMARTWATCH COMPANION",
-        title: "D_Wear",
-        img: "https://raw.githubusercontent.com/nandakumarjobs9090-png/D_Wear/main/docs/watch-faces.gif",
+        tag: "KOTLIN · BLE SMARTWATCH COMPANION", title: "D_Wear",
+        img: "assets/d-wear.jpg",
         desc: "Open-source, 100% local companion app for the DIZO Watch R Talk Go — health sync, notifications, on-device watch face studio, and live OpenStreetMap/OSRM navigation on a watch with no GPS.",
-        extra: `<div class="faces-strip">
-          <img src="https://raw.githubusercontent.com/nandakumarjobs9090-png/D_Wear/main/docs/faces/gani-13-tactical.png" alt="Tactical watch face" />
-          <img src="https://raw.githubusercontent.com/nandakumarjobs9090-png/D_Wear/main/docs/faces/metal-157.png" alt="Metal watch face" />
-          <img src="https://raw.githubusercontent.com/nandakumarjobs9090-png/D_Wear/main/docs/faces/super-terminal.png" alt="Terminal watch face" />
-        </div>`,
         url: "https://github.com/nandakumarjobs9090-png/D_Wear"
       },
       "talktofit-3d-exercises": {
-        tag: "PYTHON · 3D EXERCISE LIBRARY",
-        title: "TalkToFit 3D Exercises",
-        img: "https://raw.githubusercontent.com/nandakumarjobs9090-png/talktofit-3d-exercises/main/docs/images/demo.gif",
+        tag: "PYTHON · 3D EXERCISE LIBRARY", title: "TalkToFit 3D Exercises",
+        img: "assets/talktofit-3d.jpg",
         desc: "680 exercises in 3D on male and female bodies, complete with interactive players for web browsers, iPhone, and Android.",
-        extra: "",
         url: "https://github.com/nandakumarjobs9090-png/talktofit-3d-exercises"
       },
-      "Expense-tracker": {
-        tag: "KOTLIN · OFFLINE-FIRST FINANCE",
-        title: "IN N OUT — Expense Tracker",
-        img: "https://raw.githubusercontent.com/nandakumarjobs9090-png/Expense-tracker/main/docs/screenshots/analytics.png",
-        desc: "Private, offline-first Android expense tracker with smart transaction capture, receipt scanning, shake quick-add, recurring payments, insights, and PDF reports.",
-        extra: `<div class="faces-strip">
-          <img src="https://raw.githubusercontent.com/nandakumarjobs9090-png/Expense-tracker/main/docs/screenshots/home.png" alt="Home screen" />
-          <img src="https://raw.githubusercontent.com/nandakumarjobs9090-png/Expense-tracker/main/docs/screenshots/shake-quick-add.png" alt="Shake quick add" />
-          <img src="https://raw.githubusercontent.com/nandakumarjobs9090-png/Expense-tracker/main/docs/screenshots/transactions.png" alt="Transactions" />
-        </div>`,
-        url: "https://github.com/nandakumarjobs9090-png/Expense-tracker"
-      },
       Cathode: {
-        tag: "KOTLIN · ADB WI-FI CONTROL",
-        title: "Cathode 2.0",
-        img: "https://raw.githubusercontent.com/nandakumarjobs9090-png/Alagu_TV/main/docs/assets/na-ip-tv-background-tv.png",
+        tag: "KOTLIN · ADB WI-FI CONTROL", title: "Cathode 2.0", img: "",
         desc: "Clean, fast, no-root control for Google TV, Android TV & Fire TV — debloat, remote, screen cast, sideload APKs, transfer files, swap launchers, and run shell commands with full Undo history.",
-        extra: "",
         url: "https://github.com/nandakumarjobs9090-png/Cathode"
       },
+      "Expense-tracker": {
+        tag: "KOTLIN · OFFLINE-FIRST FINANCE", title: "IN N OUT — Expense Tracker", img: "",
+        desc: "Private, offline-first Android expense tracker with smart transaction capture, receipt scanning, shake quick-add, recurring payments, insights, and PDF reports.",
+        url: "https://github.com/nandakumarjobs9090-png/Expense-tracker"
+      },
       Job_Spy: {
-        tag: "PYTHON · GITHUB ACTIONS · $0/MO",
-        title: "Job_Spy",
-        img: "https://raw.githubusercontent.com/nandakumarjobs9090-png/Alagu_TV/main/docs/assets/na-ip-tv-background-tv.png",
+        tag: "PYTHON · GITHUB ACTIONS · $0/MO", title: "Job_Spy", img: "",
         desc: "$0/mo Telegram + GitHub Actions job discovery and truth-preserving CV tailoring bot with automated PDF/DOCX resume generation.",
-        extra: "",
         url: "https://github.com/nandakumarjobs9090-png/Job_Spy"
       }
     };
@@ -955,18 +833,16 @@
       const d = DETAILS[key];
       document.getElementById("m-tag").textContent = d.tag;
       document.getElementById("m-title").textContent = d.title;
-      const img = document.getElementById("m-img");
-      img.src = d.img;
-      img.parentElement.style.display = (key === "Cathode" || key === "Job_Spy") ? "none" : "block";
+      const wrap = document.getElementById("m-media-wrap");
+      if (d.img) { wrap.style.display = "block"; document.getElementById("m-img").src = d.img; }
+      else { wrap.style.display = "none"; }
       document.getElementById("m-desc").textContent = d.desc;
-      document.getElementById("m-extra").innerHTML = d.extra;
       document.getElementById("m-repo").href = d.url;
       document.getElementById("m-clone").onclick = () => navigator.clipboard.writeText(d.url + ".git").then(() => toast("Copied git clone URL"));
       document.getElementById("modal-bg").classList.add("open");
     }
     function closeModal() { document.getElementById("modal-bg").classList.remove("open"); }
 
-    /* UPI */
     function refreshUpi() {
       const custom = Number(document.getElementById("custom-amt").value);
       const a = custom > 0 ? Math.round(custom) : amt;
@@ -987,7 +863,6 @@
     function copyUpi() { navigator.clipboard.writeText(UPI).then(() => toast("Copied " + UPI)); }
     refreshUpi();
 
-    /* Chat */
     function openChat() { document.getElementById("chat").classList.add("open"); }
     function toggleChat() { document.getElementById("chat").classList.toggle("open"); }
     document.querySelectorAll(".topic").forEach(t => t.addEventListener("click", () => {
@@ -1011,20 +886,18 @@
       window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL)}&su=${encodeURIComponent(su)}&body=${encodeURIComponent(body)}`, "_blank", "noopener");
     }
 
-    /* Live star sync */
     fetch("https://api.github.com/repos/nandakumarjobs9090-png/Alagu_TV")
       .then(r => r.ok ? r.json() : null)
       .then(d => { if (d && typeof d.stargazers_count === "number") document.querySelector('[data-stars="Alagu_TV"]').textContent = String(d.stargazers_count); })
       .catch(() => {});
 
-    /* Subtle animated constellation canvas */
     const cv = document.getElementById("bg-canvas"), ctx = cv.getContext("2d");
     let pts = [];
     function initBg() {
       cv.width = window.innerWidth; cv.height = window.innerHeight;
-      pts = Array.from({ length: Math.min(34, Math.floor(cv.width / 42)) }, () => ({
+      pts = Array.from({ length: Math.min(30, Math.floor(cv.width / 46)) }, () => ({
         x: Math.random() * cv.width, y: Math.random() * cv.height,
-        vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35
+        vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3
       }));
     }
     function tick() {
@@ -1033,12 +906,12 @@
         const p = pts[i]; p.x += p.vx; p.y += p.vy;
         if (p.x < 0 || p.x > cv.width) p.vx *= -1;
         if (p.y < 0 || p.y > cv.height) p.vy *= -1;
-        ctx.fillStyle = "rgba(255,90,31,0.55)";
-        ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "rgba(255,90,31,0.5)";
+        ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2); ctx.fill();
         for (let j = i + 1; j < pts.length; j++) {
           const q = pts[j], d = Math.hypot(p.x - q.x, p.y - q.y);
           if (d < 130) {
-            ctx.strokeStyle = `rgba(148,163,184,${(1 - d / 130) * 0.18})`;
+            ctx.strokeStyle = `rgba(148,163,184,${(1 - d / 130) * 0.16})`;
             ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
           }
         }
